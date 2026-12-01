@@ -1,21 +1,19 @@
 <!doctype html>
 <html lang="en">
-  <head>
+  <head class="bg-[black]">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solis Escape</title>
     <script src="tailwind.js"></script>
     <script src="icons/all.min.js"></script>
     <link rel="stylesheet" href="icons/all.min.css" />
-
-    <style></style>
   </head>
-  <body>
+  <body class="">
     <header
-      class="h-screen bg-[url('img/sea.jpeg')] bg-cover bg-center font-serif"
+      class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
     >
       <div
-        class="text-white flex justify-between bg-[transparent] items-center shadow backdrop-blur-lg p-5"
+        class="text-white flex justify-between `items-center shadow backdrop-blur-lg p-5"
       >
         <div class="font-medium pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -58,11 +56,15 @@
 
         <div class="flex gap-4 items-center pr-3 font-sans">
           <button
+            id="header-book"
             class="bg-[#0a0a50ad] shadow-sm rounded-xl px-[18px] py-[9px] font-bold text-sm border border-[#ffffff4b] cursor-pointer hover:bg-[#0b0b2cc0] transition-all ease-in"
           >
             Book Now
           </button>
-          <i class="far fa-heart text-black bg-white rounded-full p-[10px]"></i>
+          <i
+            id="header-saved"
+            class="far fa-heart text-black bg-white rounded-full p-[10px]"
+          ></i>
         </div>
       </div>
 
@@ -89,7 +91,7 @@
               class="pr-[130px] flex pl-[20px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors border-r-2 rounded-2xl border-[#0000005d]"
             >
               <div
-                class="text-[#0000ff9f] [text-3xl bg-[#e6e3e3] rounded-full p-[20px]"
+                class="text-[#0000ff9f] text-3xl bg-[#e6e3e3] rounded-full p-[20px]"
               >
                 <i class="fa fa-map-location-dot"></i>
               </div>
@@ -132,16 +134,15 @@
       </div>
     </header>
 
-    <main class="bg-white/100">
-
-      <section class="pt-[50px]">
-        <div class="flex items-center justify-between p-[20px]">
+    <main class="bg-[#F5F8FA]">
+      <section id="destinations" class="pt-[20px]">
+        <div class="flex items-center justify-between p-[50px]">
           <div class="space-y-2">
-            <p class="text-xs uppercase font-bold text-[blue]">
+            <p class="text-sm uppercase font-bold text-[#163851]">
               Curated Escapes
             </p>
 
-            <h1 class="font-serif uppercase text-3xl font-medium text-[black]">
+            <h1 class="font-serif text-5xl font-medium text-[#0F172A]">
               Trending Destinations
             </h1>
           </div>
@@ -155,91 +156,694 @@
         </div>
 
         <div
-          class="flex gap-[15px] justify-start items-center p-[20px] bg-[#e6e3e3] rounded-xl mx-[40px]"
+          class="flex gap-[15px] justify-start items-center p-[15px] bg-[#FFFFFF] rounded-2xl shadow-sm mx-[40px]"
         >
-          <div class="">
-            <button
-              class="text-[#000000e0] bg-[#d1cfcf] rounded-3xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-            >
-              All
-            </button>
-          </div>
+          <button
+            class="text-[#000000e0] bg-[#FAF6F0] rounded-3xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+          >
+            All
+          </button>
 
-          <div class="">
-            <button
-              class="text-[#000000e0] bg-[#d1cfcf] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-            >
-              Beach & Islands
-            </button>
-          </div>
+          <button
+            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+          >
+            Beach & Islands
+          </button>
 
-          <div class="">
-            <button
-              class="text-[#000000e0] bg-[#d1cfcf] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-            >
-              Culture & History
-            </button>
-          </div>
+          <button
+            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+          >
+            Culture & History
+          </button>
 
-          <div class="">
-            <button
-              class="text-[#000000e0] bg-[#d1cfcf] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-            >
-              Nature & Wildlife
-            </button>
-          </div>
+          <button
+            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+          >
+            Nature & Wildlife
+          </button>
 
-          <div class="">
-            <button
-              class="text-[#000000e0] bg-[#d1cfcf] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-            >
-              Luxury
-            </button>
-          </div>
-
+          <button
+            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+          >
+            Luxury
+          </button>
 
           <div class="flex text-sm items-center">
-            <h1 class=" font-semibold text-[#155060b4]" >
-              Max Budget:
-            </h1>
+            <h1 class="font-semibold text-[#155060b4]">Max Budget:</h1>
 
-               <p class="text-[#155060] font-bold">
-                $3000
-               </p>
-               <input type="range" class="bg-[#155060]">
+            <p class="text-[#155060] font-bold">$3000</p>
+            <input type="range" class="bg-[#155060]" />
           </div>
           <div class="flex gap-[10px] items-center">
-            <p>
-              Sort by:
-            </p>
-           <button class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[60px] font-medium">
-            Featured
-           </button>
+            <p>Sort by:</p>
+            <select
+              class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[60px] font-medium"
+            >
+              Featured
+            </select>
           </div>
-
-
-      </section>
-      
-      <section class="p-[30px] grid grid-cols-3 ">
-        <div class="rounded-xl border border-black">
-         <img src="img/greece.jpeg" alt="" class="rounded-t-xl h-[230px] w-[400px]">
-         <div class="space-y-1  border border-white text-[#155060] p-[10px] shadow-md">
-          <div class="flex text-sm gap-[5px] items-center">
-            <i class="far fa-clock"></i>
-           <h1 class="font-medium">
-            7 Days/ 6 Nights . Europe
-           </h1>
-             </div>
-             <h1 class="text-sm pb-[20px]">
-              Whitewashed Oia Suites & Caldera Sunset Sailing
-             </h1>
-         </div>
-
         </div>
       </section>
 
+      <section
+        id="destination-grid"
+        class="p-[60px] gap-[30px] grid grid-cols-3"
+      >
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative">
+            <img
+              src="img/greece.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Beach & Island
+              </h1>
 
+              <i
+                class="far fa-heart p-[10px] text-xl hover:bg-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
 
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-medium text-xl">
+                Santorini, Greece
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>4.9</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(218)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$1,499</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] text-sm gap-[8px] items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">7 Days/ 6 Nights . Europe</h1>
+            </div>
+
+            <h1 class="pb-[35px] border-b text-center border-[#00000028]">
+              Whitewashed Oia Suites & Caldera Sunset Sailing
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative">
+            <img
+              src="img/kyoto.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Culture & History
+              </h1>
+
+              <i
+                class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
+
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-semibold text-xl">
+                Kyoto, Japan
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>4.9</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(142)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$1,890</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] text-sm gap-[8px] items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">8 Days/ 7 Nights . Asia</h1>
+            </div>
+
+            <h1 class="pb-[35px] border-b text-center border-[#00000028]">
+              Ancient Temples, Bamboo Groves & Kaiseki Ryokans
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative">
+            <img
+              src="img/peru.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Mountain & Adventure
+              </h1>
+
+              <i
+                class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
+
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-medium text-xl">
+                Machu Picchu, Peru
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>4.9</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(178)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$1,499</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] gap-[8px] text-sm items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">7 Days/ 6 Nights . South America</h1>
+            </div>
+
+            <h1 class="pb-[35px] border-b text-center border-[#00000028]">
+              Sacred Valley Sanctuaries & Sunrise Over the Andes
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative">
+            <img
+              src="img/greece.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Beach & Island
+              </h1>
+
+              <i
+                class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
+
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-medium text-xl">
+                Santorini, Greece
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>4.9</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(218)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$1,499</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] gap-[5px] items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">7 Days/ 6 Nights . Europe</h1>
+            </div>
+
+            <h1 class="pb-[35px] border-b text-center border-[#00000028]">
+              Whitewashed Oia Suites & Caldera Sunset Sailing
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative bg-[black]">
+            <img
+              src="img/italy.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Luxury
+              </h1>
+
+              <i
+                class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
+
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-medium text-2xl">
+                Amalfi Coast, Italy
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>5.0</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(96)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$2,390</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] gap-[5px] items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">7 Days/ 6 Nights . Europe</h1>
+            </div>
+
+            <h1 class="pb-[35px] border-b text-center border-[#00000028]">
+              Positano Cliffside Villas & Private Capri Yachting
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl shadow-2xl">
+          <div class="relative">
+            <img
+              src="img/indonesia.jpeg"
+              alt=""
+              class="rounded-t-3xl object-cover h-[270px] w-full"
+            />
+            <div
+              class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between"
+            >
+              <h1
+                class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]"
+              >
+                Luxury
+              </h1>
+
+              <i
+                class="far fa-heart p-[10px] text-xl transition-colors hover:text-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
+              >
+              </i>
+            </div>
+
+            <div
+              class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
+            >
+              <h1 class="font-serif text-white font-medium text-2xl">
+                Bali, Indonasia
+              </h1>
+              <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+            </div>
+
+            <div
+              class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between"
+            >
+              <div class="flex items-center gap-1">
+                <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-[white]">
+                  <h1>4.9</h1>
+                </div>
+
+                <div class="text-sm text-[#ffffffc0]">
+                  <p>(218)</p>
+                </div>
+              </div>
+
+              <div class="font-semibold text-[white] text-2xl">
+                <h1>$1,499</h1>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-[10px] text-[#155060] p-[10px]">
+            <div class="flex pl-[10px] gap-[5px] items-center">
+              <i class="far fa-clock"></i>
+              <h1 class="font-medium">7 Days/ 6 Nights . Europe</h1>
+            </div>
+
+            <h1 class="pb-[15px] border-b text-center border-[#00000028]">
+              Ubud Jungle Infinity Pools & Uluwatu Ocean Cliffs
+            </h1>
+          </div>
+
+          <div class="flex gap-[50px] items-center justify-center p-[15px]">
+            <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+            <button
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-[40px]">
+        <div
+          class="bg-[#153C46] mx-[10px] rounded-3xl gap-[20px] shadow p-[40px] flex items-center"
+        >
+          <div class="text-[white] space-y-3">
+            <p
+              class="text-sm bg-[#155060] shadow-md font-medium w-[200px] uppercase rounded-full px-[10px] py-[5px]"
+            >
+              The Solis Difference
+            </p>
+
+            <h1 class="font-serif text-4xl font-medium">
+              Seamless Journeys Crafted<br />
+              Around Your Rhythm
+            </h1>
+            <p class="text-[#ffffff91] font-medium">
+              Every Solis Escapes itinerary includes boutique hand-inspected
+              stays, 24/7 local<br />
+              concierge support, and flexible date protection—so you can immerse
+              yourself in the<br />
+              moment.
+            </p>
+          </div>
+
+          <div class="flex gap-[20px] p-[10px]">
+            <div
+              class="bg-[#155060] text-[#F86A4B] shadow-md font-medium text-2xl p-[30px] rounded-2xl text-center"
+            >
+              <h1 class="font-serif">
+                4.9
+                <i class="fa fa-star"> </i>
+              </h1>
+              <p class="text-sm text-[#ffffff85]">Guest Rating</p>
+            </div>
+
+            <div
+              class="bg-[#155060] text-[white] shadow-md font-medium text-2xl p-[30px] rounded-2xl text-center"
+            >
+              <h1 class="font-serif">45+</h1>
+              <p class="text-sm text-[#ffffff85] font-medium">Boutique Stays</p>
+            </div>
+
+            <div
+              class="bg-[#155060] shadow-md text-[white] font-medium text-2xl p-[30px] rounded-2xl text-center"
+            >
+              <h1 class="font-serif">24/7</h1>
+              <p class="text-sm text-[#ffffff85] font-medium">
+                Local Consierge
+              </p>
+            </div>
+
+            <div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-[10px] border-b">
+        <div class="flex items-center justify-between p-[30px]">
+          <div>
+            <h1 class="text-[#F86A4B] text-sm font-medium uppercase">
+              Limited Time Offers
+            </h1>
+            <p
+              class="font-serif text-4xl font-medium text-[#0F172A]> Seasonal Escapes & Deals"
+            >
+              Seasonal Escapes & Deals
+            </p>
+          </div>
+          <div>
+            <p class="text-lg text-[#155060da]">
+              Reserve before season close for complimentary transfers & suite
+              upgrades.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex relative p-[30px] items-center gap-[30px] justify-center"
+        >
+          <div class="rounded-3xl shadow-2xl">
+            <img
+              src="img/greece.jpeg"
+              alt=""
+              class="rounded-3xl h-[330px] w-[630px] object-cover"
+            />
+            <div
+              class="absolute top-11 left-11 bg-[#F86A4B] px-[10px] py-[2px] shadow-md rounded-3xl"
+            >
+              <h1 class="text-sm font-semibold text-white">
+                SAVE $350 • EARLY SPRING
+              </h1>
+            </div>
+            <div class="shadow-2xl shadow-black">
+              <div
+                class="absolute bottom-11 left-11 text-[white] shadow-black space-y-2"
+              >
+                <p class="text-lg">7 Days . Aegean Sea</p>
+                <h1 class="font-serif text-2xl font-medium">
+                  Santorini, caldera cliffside Retreats
+                </h1>
+                <p class="font-medium">
+                  includes private sunset camaratan cruise
+                </p>
+              </div>
+
+              <div
+                class="absolute bottom-10 flex items-center gap-[7px] right-180 text-[white] space-y-2"
+              >
+                <p class="font-medium text-2xl text-[#F86A4B]">$1,499</p>
+                <p class="text-sm text-[#ffffff79] line-through">$1,849</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl shadow-2xl">
+            <img
+              src="img/Tanzanian.avif"
+              alt=""
+              class="rounded-3xl h-[330px] w-[630px] object-cover"
+            />
+            <div
+              class="absolute top-11 left-175 bg-[#1E6072] px-[10px] py-[2px] shadow-md rounded-3xl"
+            >
+              <h1 class="text-sm font-semibold text-white">
+                FREE SPA & TRANSFERS
+              </h1>
+            </div>
+
+            <div class="shadow-2xl shadow-black">
+              <div
+                class="absolute bottom-12 left-177 text-[white] shadow-black space-y-2"
+              >
+                <p class="text-lg">7 Days . Aegean Sea</p>
+                <h1 class="font-serif text-2xl font-medium">
+                  Zanzibar Spice Island & Reef Sanctuary
+                </h1>
+                <p class="font-medium">Beachfront villa & Stone Town tour</p>
+              </div>
+
+              <div
+                class="absolute flex items-center bottom-10 gap-[7px] left-295 text-[white] space-y-2"
+              >
+                <p class="font-medium text-2xl text-[#F86A4B]">$1,650</p>
+                <p class="text-sm text-[#ffffff79] line-through">$1,950</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+       <div class="p-[40px] space-y-2">
+        <p class="text-sm font-medium ">
+          Field Notes & Guides
+        </p>
+
+        <h1 class="font-serif text-4xl font-medium text-[#0F172A]">
+          The Solis Travel Journal
+        </h1>
+       </div>
+
+       <div>
+        
+       </div>
+      </section>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>
