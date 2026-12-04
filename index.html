@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head class="bg-[black]">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
       class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
     >
       <div
-        class="text-white flex justify-between `items-center shadow backdrop-blur-lg p-5"
+        class="text-white flex justify-between items-center shadow backdrop-blur-lg p-5"
       >
         <div class="font-medium pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -31,22 +31,30 @@
               class="flex gap-4 text-base font-semibold justify-center font-sans"
             >
               <li>
-                <a href="#" class="hover:text-[#ff00008e] transition-colors"
+                <a
+                  href="destination.html"
+                  class="hover:text-[#ff00008e] transition-colors"
                   >Destinations</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-[#ff00008e] transition-colors"
+                <a
+                  href="trips.html"
+                  class="hover:text-[#ff00008e] transition-colors"
                   >Trips</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-[#ff00008e] transition-colors"
+                <a
+                  href="deals.html"
+                  class="hover:text-[#ff00008e] transition-colors"
                   >Deals</a
                 >
               </li>
               <li>
-                <a href="#" class="hover:text-[#ff00008e] transition-colors"
+                <a
+                  href="blog.html"
+                  class="hover:text-[#ff00008e] transition-colors"
                   >Blog</a
                 >
               </li>
@@ -61,10 +69,19 @@
           >
             Book Now
           </button>
-          <i
+          <a
+            href="wishlist.html"
             id="header-saved"
-            class="far fa-heart text-black bg-white rounded-full p-[10px]"
-          ></i>
+            class="text-black bg-white rounded-full px-[10px] py-[7px] relative"
+          >
+            <i class="far fa-heart text-xl"></i>
+            <span
+              id="wishlist-count"
+              class="absolute -top-1 -right-2 bg-[#F86A4B] text-white text-xs rounded-full px-2 py-[2px]"
+            >
+              0
+            </span>
+          </a>
         </div>
       </div>
 
@@ -97,7 +114,12 @@
               </div>
               <div>
                 <p class="text-xs text-[#00000073] font-bold">WHERE TO?</p>
-                <h1 class="text-[#000000e0]">Kyoto,Japan</h1>
+                <input
+                  type="search"
+                  id="destination-search"
+                  placeholder="Where would you like to go?"
+                  class="outline-none w-full text-[#000000e0]"
+                />
               </div>
             </div>
             <div
@@ -135,8 +157,8 @@
     </header>
 
     <main class="bg-[#F5F8FA]">
-      <section id="destinations" class="pt-[20px]">
-        <div class="flex items-center justify-between p-[50px]">
+      <section id="destinations" class="pt-[20px] p-[20px]">
+        <div class="flex items-center justify-between p-[20px]">
           <div class="space-y-2">
             <p class="text-sm uppercase font-bold text-[#163851]">
               Curated Escapes
@@ -156,50 +178,68 @@
         </div>
 
         <div
-          class="flex gap-[15px] justify-start items-center p-[15px] bg-[#FFFFFF] rounded-2xl shadow-sm mx-[40px]"
+          class="flex items-center p-[20px] rounded-2xl gap-[10px] bg-[#FFFFFF] shadow-sm"
         >
-          <button
-            class="text-[#000000e0] bg-[#FAF6F0] rounded-3xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-          >
-            All
-          </button>
+          <div class="flex gap-[5px] items-center">
+            <button
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-3xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+            >
+              All
+            </button>
 
-          <button
-            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-          >
-            Beach & Islands
-          </button>
+            <button
+              data-filter="Beach & Islands"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+            >
+              Beach & Islands
+            </button>
 
-          <button
-            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-          >
-            Culture & History
-          </button>
+            <button
+              data-filter="Culture & History"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+            >
+              Culture & History
+            </button>
 
-          <button
-            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-          >
-            Nature & Wildlife
-          </button>
+            <button
+              data-filter=" Nature & Wildlife"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+            >
+              Nature & Wildlife
+            </button>
 
-          <button
-            class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
-          >
-            Luxury
-          </button>
+            <button
+              data-filter="Luxury"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+            >
+              Luxury
+            </button>
+          </div>
 
-          <div class="flex text-sm items-center">
+          <div class="flex text-sm items-center gap-[3px]">
             <h1 class="font-semibold text-[#155060b4]">Max Budget:</h1>
 
-            <p class="text-[#155060] font-bold">$3000</p>
-            <input type="range" class="bg-[#155060]" />
+            <p id="buget-value" class="text-[#155060] font-bold">$3000</p>
+            <input
+              type="range"
+              id="buget-range"
+              min="500"
+              max="5000"
+              step="50"
+              value="3000"
+              class="bg-[#155060]"
+            />
           </div>
+
           <div class="flex gap-[10px] items-center">
-            <p>Sort by:</p>
+            <p class="font-semibold text-[#155060b4]">Sort by:</p>
             <select
-              class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[60px] font-medium"
+              class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[30px] font-semibold outline-[2px] outline-[#155060] text-[#155060]"
             >
-              Featured
+              <option value="Featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rating</option>
             </select>
           </div>
         </div>
@@ -226,6 +266,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl hover:bg-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -280,6 +321,7 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
@@ -304,6 +346,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -358,6 +401,7 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
@@ -382,6 +426,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -436,6 +481,7 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
@@ -460,6 +506,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -514,6 +561,7 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
@@ -538,6 +586,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] hover: bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -592,6 +641,7 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
@@ -616,6 +666,7 @@
               </h1>
 
               <i
+                data-save-destination
                 class="far fa-heart p-[10px] text-xl transition-colors hover:text-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
               >
               </i>
@@ -670,12 +721,20 @@
           <div class="flex gap-[50px] items-center justify-center p-[15px]">
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
+              data-view-details
               class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
             >
               View Details
             </button>
           </div>
         </div>
+        <p
+          id="no-destinations"
+          style="display: none"
+          class="text-center text-[#155060] text-2xl font-semibold"
+        >
+          No destinations match your search.
+        </p>
       </section>
 
       <section class="p-[40px]">
@@ -954,7 +1013,7 @@
               class="space-y-3 pt-[10px] text-[#ffffffb3] text-sm font-medium"
             >
               <li class="hover:text-[#F86A4B] transition-colors">
-                <a href="#">Destinations</a>
+                <a href="destination.html">Destinations</a>
               </li>
               <li class="hover:text-[#F86A4B] transition-colors">
                 <a href="#">Signature Tips</a>
@@ -1003,14 +1062,19 @@
             <div class="flex gap-[5px] items-center pt-[17px]">
               <input
                 type="email"
+                id="newsletter-email"
                 placeholder="Enter your email"
                 class="rounded-xl w-full bg-[#09323D] border border-[#ffffff3f] outline-[orangered] px-[15px] py-[9px]"
               />
               <button
+                type="button"
+                id="newsletter-submit"
                 class="bg-[#F86A4B] hover:bg-[#ff5832] cursor-pointer text-white font-semibold rounded-xl py-[10px] px-[15px]"
               >
                 Join
               </button>
+
+              <p id="newsletter-message"></p>
             </div>
           </div>
         </div>
