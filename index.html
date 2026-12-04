@@ -13,7 +13,7 @@
       class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
     >
       <div
-        class="text-white flex justify-between items-center shadow backdrop-blur-lg p-[10px] md:p-5"
+        class="text-white flex items-center shadow backdrop-blur-lg p-[10px] md:p-5"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -27,9 +27,7 @@
 
         <div class="flex items-center">
           <nav>
-            <ul
-              class="md:flex gap-4  font-semibold justify-center font-sans"
-            >
+            <ul class="md:flex gap-4 font-semibold justify-center font-sans">
               <li>
                 <a
                   href="destination.html"
@@ -65,12 +63,12 @@
         <div class="gap-4 items-center font-sans">
           <button
             id="header-book"
-            class="bg-[#0a0a50ad] shadow-sm rounded-xl p-[10px] md:px-[18px] md:py-[9px] font-semibold  md:font-bold text-sm border border-[#ffffff4b] cursor-pointer hover:bg-[#0b0b2cc0] transition-colors ease-in"
+            class="bg-[#0a0a50ad] shadow-sm rounded-xl p-[10px] md:px-[18px] md:py-[9px] font-semibold md:font-bold text-sm border border-[#ffffff4b] cursor-pointer hover:bg-[#0b0b2cc0] transition-colors ease-in"
           >
             Book Now
           </button>
           <a
-            href="wishlist.html"
+            href="#"
             id="header-saved"
             class="text-black bg-white rounded-full px-[10px] py-[7px] relative"
           >
@@ -93,7 +91,9 @@
         >
           TAILOR-MADE JOURNEYS & COASTAL SANCTUARIES
         </p>
-        <h1 class="text-3xl md:text-7xl font-semibold">Your Next Adventure Awaits</h1>
+        <h1 class="text-3xl md:text-7xl font-semibold">
+          Your Next Adventure Awaits
+        </h1>
 
         <div
           class="rounded-2xl p-[10px] md:p-5 border shadow-sm font-sans font-semibold backdrop-blur-md"
@@ -158,20 +158,22 @@
 
     <main class="bg-[#F5F8FA]">
       <section id="destinations" class="pt-[20px] p-[20px]">
-
-        <div class= "md:flex items-center md:justify-between p-[20px]">
-
+        <div class="md:flex items-center md:justify-between p-[20px]">
           <div class="md:space-y-2">
-            <p class="text-sm uppercase font-medium md:font-bold text-[#163851]">
+            <p
+              class="text-sm uppercase font-medium md:font-bold text-[#163851]"
+            >
               Curated Escapes
             </p>
 
-            <h1 class="font-serif text-3xl md:text-5xl font-medium text-[#0F172A]">
+            <h1
+              class="font-serif text-3xl md:text-5xl font-medium text-[#0F172A]"
+            >
               Trending Destinations
             </h1>
           </div>
 
-          <div >
+          <div>
             <p class="text-slate-600 font-sans md:font-semibold">
               Handpicked itineraries blending architectural wonders,<br />
               secluded coastlines, and effortless private logistics.
@@ -180,7 +182,7 @@
         </div>
 
         <div
-          class="md:flex items-center p-[20px] rounded-2xl md:gap-[10px] bg-[#FFFFFF] shadow-sm"
+          class="grid md:flex items-center p-[20px] rounded-2xl md:gap-[10px] bg-[#FFFFFF] shadow-sm"
         >
           <div class="flex gap-[5px] items-center">
             <button
@@ -249,7 +251,7 @@
 
       <section
         id="destination-grid"
-        class="md:p-[60px] gap-[10px] md:gap-[30px] grid  grid-cols-2 md:grid-cols-3"
+        class="p-[20px] md:p-[60px] gap-[30px] grid grid-cols-1 md:grid-cols-3"
       >
         <div class="rounded-3xl shadow-2xl">
           <div class="relative">
@@ -277,7 +279,7 @@
             <div
               class="flex absolute items-center right-4 left-4 bottom-9 justify-between"
             >
-              <h1 class="font-serif text-white font-medium md:text-xl">
+              <h1 class="font-serif text-white font-medium text-xl">
                 Santorini, Greece
               </h1>
               <p class="text-sm uppercase text-[#ffffffaf]">from</p>
@@ -1103,6 +1105,52 @@
         </div>
       </div>
     </footer>
+    <div
+      id="saved-drawer-backdrop"
+      class="fixed inset-0 bg-[#00000042] z-[90px] hidden"
+    ></div>
+    <div
+      id="saved-drawer"
+      class="fixed h-screen  translate-x-full transition-transform duration-300 z-[100] top-0 right-0 bg-[#FAF8F4]   w-full max-w-md"
+    >
+      <div class=" justify-between items-center bg-[white] p-6 border-b flex">
+        <div>
+          <h1 class="font-serif text-2xl text-[#153C46]">Your Travel Vault</h1>
+
+          <p>Saved escapes & confirmed reservations</p>
+        </div>
+
+        <button id="closed-saved-drawer" class="text-3xl bg-[#c5bdbd] py-[5px]  px-[10px] rounded-full">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-[white] border-b">
+        <button
+          class="py-[16px] font-semibold border-b-2 border-[#00000031] text-[#24545a]"
+        >
+          Saved Trips (0)
+        </button>
+        <button id="" class="py-4 border-transparent font-semibold border-b-2 ">
+             Confirmed (0)
+        </button>
+      </div class="flex-1 overflow-y-auto p-6">
+      <div id="wishlist-content">
+        <p class="text-center py-10">
+            You haven't saved any trips yet
+        </p> 
+      </div>
+
+      <div id="bookings-content" class="hidden">
+        <div>
+         <i class="fa fa-airplane"></i>
+         <h1 class="font-serif text-xl text-[[#153C46]">
+            No confirmed trips yet
+         </h1>
+         <p text-sm mt-2>
+          Your reservations will appear here.
+         </p>
+        </div>
+      </div>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
