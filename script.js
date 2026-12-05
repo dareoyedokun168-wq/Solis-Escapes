@@ -1,18 +1,25 @@
-const savedDrawer = document.getElementById("saved-drawer");
-const savedBackdrop = document.getElementById("saved-drawer-backdrop");
+const drawer = document.getElementById("saved-drawer");
 
-const closeSaveButton = document.getElementById("close-saved-drawer");
+const backdrop = document.getElementById("saved-drawer-backdrop");
 
-const wishlistTab = document.getElementById("tab-wishlist");
-const bookingTab = document.getElementById("tab-bookings");
+const openButton = document.getElementById("open-saved-btn");
 
-const wishlistContent = document.getElementById("wishlist-content");
-const bookingsContent = document.getElementById("bookings-content");
+const closeButton = document.getElementById("close-saved-drawer");
 
-const savedTripCard = document.getElementById("saved-trip-card");
-const removeTripButton = document.getElementById("remove-saved-trip");
+function openDrawer() {
+  drawer.classList.remove("translate-x-full");
 
+  backdrop.classList.remove("hidden");
+}
 
-const wishlistCount = document.getElementById("drawer-wishlist-count");
-const bookingsCount = document.getElementById("drawer-bookings-count");
+function closeDrawer() {
+  drawer.classList.add("translate-x-full");
 
+  backdrop.classList.add("hidden");
+}
+
+openButton.addEventListener("click", openDrawer);
+
+closeButton.addEventListener("click", closeDrawer);
+
+ backdrop.addEventListener("click" closeDrawer);
