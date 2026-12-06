@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
   <head class="bg-[black]">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
     <script src="icons/all.min.js"></script>
     <link rel="stylesheet" href="icons/all.min.css" />
   </head>
-  <body class="m-0 p-0">
+  <body class="m-0 w-full overflow-x-hidden p-0">
     <header
       class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
     >
@@ -25,48 +25,47 @@
           </h1>
         </div>
 
-        <div>
-          <nav>
-            <ul class="md:flex gap-4 font-semibold font-sans">
-              <li>
-                <a
-                  href="destination.html"
-                  class="hover:text-[#ff00008e] transition-colors"
-                  >Destinations</a
-                >
-              </li>
-              <li>
-                <a
-                  href="trips.html"
-                  class="hover:text-[#ff00008e] transition-colors"
-                  >Trips</a
-                >
-              </li>
-              <li>
-                <a
-                  href="deals.html"
-                  class="hover:text-[#ff00008e] transition-colors"
-                  >Deals</a
-                >
-              </li>
-              <li>
-                <a
-                  href="blog.html"
-                  class="hover:text-[#ff00008e] transition-colors"
-                  >Blog</a
-                >
-              </li>
-            </ul>
-          </nav>
+        <nav>
+          <ul class="hidden md:flex gap-4 font-semibold font-sans">
+            <li>
+              <a
+                href="destination.html"
+                class="hover:text-[#ff00008e] transition-colors"
+                >Destinations</a
+              >
+            </li>
+            <li>
+              <a
+                href="trips.html"
+                class="hover:text-[#ff00008e] transition-colors"
+                >Trips</a
+              >
+            </li>
+            <li>
+              <a
+                href="deals.html"
+                class="hover:text-[#ff00008e] transition-colors"
+                >Deals</a
+              >
+            </li>
+            <li>
+              <a
+                href="blog.html"
+                class="hover:text-[#ff00008e] transition-colors"
+                >Blog</a
+              >
+            </li>
+          </ul>
+        </nav>
 
+        <div class="gap-4 items-center font-sans flex">
           <button
             id="header-book"
-            class="bg-[#0a0a50ad] md:flex shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
+            class="hidden bg-[#0a0a50ad] md:flex shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
           >
             Book Now
           </button>
-        </div>
-        <div class="gap-4 items-center font-sans flex">
+
           <button id="openSidebar" class="outline-none relative cursor-pointer">
             <i
               class="far fa-heart text-xl text-black bg-white rounded-full p-[10px]"
@@ -100,20 +99,20 @@
         </h1>
 
         <div
-          class="rounded-2xl p-[10px] md:p-5 border shadow-sm font-sans font-semibold backdrop-blur-md"
+          class="w-full md:max-w-full rounded-2xl p-[15px] md:p-5 border shadow-sm font-sans font-semibold backdrop-blur-md"
         >
-          <h1 class="text-left md:text-lg text-black py-[5px] md:py-[20px]">
+          <h1 class="text-left md:text-lg text-black py-[10px] md:py-[20px]">
             Find your Escape
           </h1>
           <div
-            class="bg-white space-y-1 md:space-x-5 text-black grid md:flex rounded-2xl w-full p-[10px]"
+            class="bg-white space-y-1 md:space-x-5 text-black grid md:flex rounded-2xl w-full md:p-[20px]"
           >
             <div
-              class="flex w-full pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors border-b rounded-2xl"
+              class="flex w-full min-w-0 md:pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors rounded-2xl"
             >
               <div>
                 <i
-                  class="fa fa-search-location text-[#0F4C5C] text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[10px]"
+                  class="fa fa-search-location text-[#0F4C5C] text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[20px]"
                 ></i>
               </div>
 
@@ -129,7 +128,7 @@
             </div>
 
             <div
-              class="border-r-2 rounded-2xl border-[#00000067] hover:bg-[#a09d9d2f] transition-colors flex items-center w-full pr-[90px] gap-3"
+              class="border-r rounded-2xl border-[#00000067] hover:bg-[#a09d9d2f] transition-colors flex items-center w-full md:pr-[90px] gap-3"
             >
               <div>
                 <i
@@ -147,7 +146,7 @@
             </div>
 
             <div
-              class="flex justify-between gap-[60px] hover:bg-[#a09d9d2f] transition-colors rounded-2xl w-full"
+              class="flex justify-between gap-3 md:gap-[60px] hover:bg-[#a09d9d2f] transition-colors rounded-2xl w-full min-w-0"
             >
               <div class="flex gap-5 items-center w-full">
                 <div class="">
@@ -206,37 +205,37 @@
         <div
           class="grid md:flex items-center p-[20px] rounded-2xl md:gap-[10px] bg-[#FFFFFF] shadow-sm"
         >
-          <div class="flex gap-[5px] items-center">
+          <div class="flex flex-wrap gap-2 items-center">
             <button
-              class="text-[#000000e0] bg-[#FAF6F0] rounded-3xl md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-3xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
               All
             </button>
 
             <button
               data-filter="Beach & Islands"
-              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
               Beach & Islands
             </button>
 
             <button
               data-filter="Culture & History"
-              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
               Culture & History
             </button>
 
             <button
               data-filter=" Nature & Wildlife"
-              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
               Nature & Wildlife
             </button>
 
             <button
               data-filter="Luxury"
-              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
+              class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
               Luxury
             </button>
@@ -278,6 +277,7 @@
         <div class="rounded-3xl shadow-2xl">
           <div class="relative cursor-pointer overflow-hidden rounded-t-3xl">
             <img
+              data-view-details
               src="img/greece.jpeg"
               alt=""
               class="rounded-t-3xl object-cover h-[250px] w-full transition-transform hover:scale-105 duration-700 ease-in-out"
@@ -344,7 +344,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -424,7 +426,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -506,7 +510,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -588,7 +594,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -668,7 +676,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -748,7 +758,9 @@
             </h1>
           </div>
 
-          <div class="flex gap-[50px] items-center justify-center p-[10px]">
+          <div
+            class="flex flex-wrap gap-3 items-center justify-center p-[10px]"
+          >
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
@@ -791,7 +803,7 @@
             </p>
           </div>
 
-          <div class="flex gap-[20px] md:p-[10px]">
+          <div class="flex flex-wrap gap-3 md:flex-nowrap md:p-[10px]">
             <div
               class="bg-[#155060] text-[#F86A4B] shadow-md text-lg md:text-2xl p-[30px] rounded-2xl text-center"
             >
@@ -848,11 +860,11 @@
         <div
           class="grid md:flex p-[30px] items-center gap-[30px] justify-center"
         >
-          <div class="rounded-3xl shadow-2xl relative">
+          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative">
             <img
               src="img/greece.jpeg"
               alt=""
-              class="rounded-3xl h-[330px] w-[630px] object-cover"
+              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover"
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#F86A4B] px-[10px] py-[2px] rounded-3xl"
@@ -885,11 +897,11 @@
             </div>
           </div>
 
-          <div class="rounded-3xl shadow-2xl relative">
+          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative">
             <img
               src="img/Tanzanian.avif"
               alt=""
-              class="rounded-3xl h-[330px] w-[630px] object-cover"
+              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover"
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#1E6072] px-[10px] py-[2px] shadow-md rounded-3xl"
@@ -1153,7 +1165,7 @@
 
     <div
       id="sidebar"
-      class="fixed w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0]"
+      class="fixed w-full md:w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0]"
     >
       <div
         class="flex justify-between items-center border-b p-[20px] border-[#0000004f] bg-white"
