@@ -13,7 +13,7 @@
       class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
     >
       <div
-        class="text-white z-[90] bg-[#00000042] flex justify-between w-full items-center p-5 fixed"
+        class="text-white z-[90] bg-[#00000042] flex md:flex justify-between w-full items-center p-5 fixed"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -25,9 +25,12 @@
           </h1>
         </div>
 
+
+
+        <div class="md:flex items-center bg-black  insert-0">
         <nav>
           <ul
-            class="hidden md:flex gap-4 font-semibold justify-center font-sans"
+            class=" md:flex gap-4 font-semibold  font-sans"
           >
             <li>
               <a
@@ -60,28 +63,30 @@
           </ul>
         </nav>
 
-        <div class="gap-4 items-center font-sans flex">
           <button
             id="header-book"
-            class="bg-[#0a0a50ad] hidden md:flex shadow-sm rounded-xl p-[10px] md:px-[18px] md:py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer hover:bg-[#0b0b2cc0] transition-colors ease-in"
+            class="bg-[#0a0a50ad]  md:flex shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer  "
           >
             Book Now
           </button>
-          <a
-            href="#"
-            id="header-saved"
-            class="text-black bg-white rounded-full px-[10px] py-[7px] relative"
-          >
-            <i class="far fa-heart text-xl"></i>
+          </div>
+        <div class="gap-4 items-center font-sans flex">
+
+          <button id="openSidebar" class="outline-none relative cursor-pointer">
+            <i
+              class="far fa-heart text-xl text-black bg-white rounded-full p-[10px]"
+            ></i>
             <span
               id="wishlist-count"
               class="absolute -top-1 -right-2 bg-[#F86A4B] text-white text-xs rounded-full px-2 py-[2px]"
             >
               0
             </span>
-          </a>
+          </button>
 
-          <button class="outline-none bg-[#09323D] rounded-xl text-xl">
+          <button
+            class="flex md:hidden outline-none bg-[#09323D] cursor-pointer rounded-xl text-xl"
+          >
             <i class="fa fa-navicon p-[10px]"> </i>
           </button>
         </div>
@@ -111,11 +116,12 @@
             <div
               class="flex w-full pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors border-b rounded-2xl"
             >
-              <div
-                class="text-[#0F4C5C] w-fit h-fit text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[20px]"
-              >
-                <i class="fa fa-search-location"></i>
+              <div>
+                <i
+                  class="fa fa-search-location text-[#0F4C5C] text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[10px]"
+                ></i>
               </div>
+
               <div>
                 <p class="text-xs text-[#000000a9] font-bold">WHERE TO?</p>
                 <input
@@ -126,13 +132,14 @@
                 />
               </div>
             </div>
+
             <div
               class="border-r-2 rounded-2xl border-[#00000067] hover:bg-[#a09d9d2f] transition-colors flex items-center w-full pr-[90px] gap-3"
             >
-              <div
-                class="rounded-full bg-[#e6e3e3] p-[20px] text-xl text-[#0F4C5C]"
-              >
-                <i class="far fa-calendar"></i>
+              <div>
+                <i
+                  class="far fa-calendar rounded-full bg-[#e6e3e3] p-[20px] text-xl text-[#0F4C5C]"
+                ></i>
               </div>
               <div>
                 <p class="text-xs text-[#000000a8] font-bold">DATE RANGE</p>
@@ -148,8 +155,10 @@
               class="flex justify-between gap-[60px] hover:bg-[#a09d9d2f] transition-colors rounded-2xl w-full"
             >
               <div class="flex gap-5 items-center w-full">
-                <div class="text-xl bg-[#e6e3e3] p-[20px] rounded-full">
-                  <i class="fa fa-user-alt"></i>
+                <div class="">
+                  <i
+                    class="fa fa-user-alt text-xl bg-[#e6e3e3] p-[20px] rounded-full"
+                  ></i>
                 </div>
                 <div>
                   <p class="text-xs text-[#0000006b] font-bold">TRAVELERS</p>
@@ -163,11 +172,10 @@
                 </div>
               </div>
 
-              <button
-                type="submit"
-                class="text-white text-2xl bg-[#ce1111be] rounded-full p-[20px]"
-              >
-                <i class="fa fa-search"></i>
+              <button type="submit">
+                <i
+                  class="fa fa-search text-white text-2xl bg-[#ce1111be] rounded-full p-[20px]"
+                ></i>
               </button>
             </div>
           </div>
@@ -836,7 +844,7 @@
         </div>
 
         <div
-          class="flex relative p-[30px] items-center gap-[30px] justify-center"
+          class="grid md:flex relative p-[30px] items-center gap-[30px] justify-center"
         >
           <div class="rounded-3xl shadow-2xl">
             <img
@@ -918,7 +926,9 @@
           </h1>
         </div>
 
-        <div class="grid grid-cols-3 p-[40px] gap-[30px] items-center">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 p-[40px] gap-[30px] items-center"
+        >
           <div class="shadow-md rounded-3xl">
             <img
               src="img/kyoto.jpeg"
@@ -1124,6 +1134,44 @@
         </div>
       </div>
     </footer>
+
+    <div id="sidebarOverlay"
+     class="fixed inset-0 bg-[#0000005e] z-[90] hidden"></div>
+
+    <div id="sidebar" 
+    class="fixed w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0]">
+      <div
+        class="flex justify-between items-center border-b p-[20px] border-[#0000004f] bg-white "
+      >
+        <div>
+          <h1 class="text-2xl font-serif font-medium">Your Travel Vault</h1>
+          <p class="text-sm text-[#2d85a0]">
+            Saved escapes & confirmed reservations
+          </p>
+        </div>
+
+        <div>
+          <button
+            id="closeSidebar"
+            class="text-xl font-medium bg-[#FAF6F0] h-10 w-10 rounded-full outline-none cursor-pointer"
+          >
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex  p-[15px] justify-center gap-[50px] border-b border-[#0000002c] bg-white">
+        <div class="text-lg font-medium text-[#163b46a1]">
+          <button class="   ">Saved Trips (1)</button>
+        </div>
+
+        <div class="text-lg font-medium text-[#163b46a1]">
+          <button>Confirmed (0)</button>
+        </div>
+      </div>
+
+     
+    </div>
 
     <script src="script.js"></script>
   </body>

@@ -1,25 +1,20 @@
-const drawer = document.getElementById("saved-drawer");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
 
-const backdrop = document.getElementById("saved-drawer-backdrop");
+const openBtn = document.getElementById("openSidebar");
+const closeBtn = document.getElementById("closeSidebar");
 
-const openButton = document.getElementById("open-saved-btn");
+openBtn.addEventListener("click", function () {
+  sidebar.classList.remove("translate-x-full");
+  overlay.classList.remove("hidden");
+});
 
-const closeButton = document.getElementById("close-saved-drawer");
+closeBtn.addEventListener("click", function () {
+  sidebar.classList.add("translate-x-full");
+  overlay.classList.add("hidden");
+});
 
-function openDrawer() {
-  drawer.classList.remove("translate-x-full");
-
-  backdrop.classList.remove("hidden");
-}
-
-function closeDrawer() {
-  drawer.classList.add("translate-x-full");
-
-  backdrop.classList.add("hidden");
-}
-
-openButton.addEventListener("click", openDrawer);
-
-closeButton.addEventListener("click", closeDrawer);
-
- backdrop.addEventListener("click" closeDrawer);
+overlay.addEventListener("click", function () {
+  sidebar.classList.add("translate-x-full");
+  overlay.classList.add("hidden");
+});
