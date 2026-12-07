@@ -1,21 +1,182 @@
+const destinations = [
+  {
+    id: "santorini",
+    name: "Santorini, Greece",
+    category: "Beach & Islands",
+    price: 1499,
+    rating: 4.9,
+    reviews: 218,
+    days: 7,
+    region: "Europe",
+    img: "img/greece.jpeg",
+    tagline: "Whitewashed Oia Suites & Caldera Sunset Sailing",
+  },
+  {
+    id: "kyoto",
+    name: "Kyoto, Japan",
+    category: "Culture & History",
+    price: 1890,
+    rating: 4.9,
+    reviews: 142,
+    days: 8,
+    region: "Asia",
+    img: "img/kyoto.jpeg",
+    tagline: "Ancient Temples, Bamboo Groves & Kaiseki Ryokans",
+  },
+  {
+    id: "machu-picchu",
+    name: "Machu Picchu, Peru",
+    category: "Mountain & Adventure",
+    price: 1499,
+    rating: 4.9,
+    reviews: 178,
+    days: 7,
+    region: "South America",
+    img: "img/peru.jpeg",
+    tagline: "Sacred Valley Sanctuaries & Sunrise Over the Andes",
+  },
+  {
+    id: "zanzibar",
+    name: "Zanzibar, Tanzania",
+    category: "Beach & Islands",
+    price: 1650,
+    rating: 4.9,
+    reviews: 134,
+    days: 8,
+    region: "Africa",
+    img: "img/Tanzanian.avif",
+    tagline: "Powder-White Sands, Spice Plantations & Coral Atolls",
+  },
+  {
+    id: "amalfi",
+    name: "Amalfi Coast, Italy",
+    category: "Luxury",
+    price: 2390,
+    rating: 5.0,
+    reviews: 96,
+    days: 7,
+    region: "Europe",
+    img: "img/italy.jpeg",
+    tagline: "Positano Cliffside Villas & Private Capri Yachting",
+  },
+  {
+    id: "bali",
+    name: "Bali, Indonesia",
+    category: "Luxury",
+    price: 1499,
+    rating: 4.9,
+    reviews: 218,
+    days: 9,
+    region: "Asia",
+    img: "img/indonesia.jpeg",
+    tagline: "Ubud Jungle Infinity Pools & Uluwatu Ocean Cliffs",
+  },
+];
+
+function cardHTML(d) {
+  return `
+    <div class="rounded-3xl shadow-2xl">
+      <div class="relative cursor-pointer overflow-hidden rounded-t-3xl">
+        <img
+          data-view-details
+          data-id="${d.id}"
+          src="${d.img}"
+          alt="${d.name}"
+          class="rounded-t-3xl object-cover h-[250px] w-full transition-transform hover:scale-105 duration-700 ease-in-out"
+        />
+
+        <div class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between">
+          <h1 class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]">
+            ${d.category}
+          </h1>
+          <i
+            data-save-destination
+            data-id="${d.id}"
+            class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
+          ></i>
+        </div>
+
+        <div class="flex absolute items-center right-4 left-4 bottom-9 justify-between">
+          <h1 class="font-serif text-white font-medium text-xl">${d.name}</h1>
+          <p class="text-sm uppercase text-[#ffffffaf]">from</p>
+        </div>
+
+        <div class="flex absolute items-center font-sans right-4 left-4 bottom-2 justify-between">
+          <div class="flex items-center gap-1">
+            <div class="flex text-xs text-[#FBBF3D] gap-[2px]">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+            </div>
+            <div class="text-sm font-bold text-[white]">
+              <h1>${d.rating.toFixed(1)}</h1>
+            </div>
+            <div class="text-sm text-[#ffffffc0]">
+              <p>(${d.reviews})</p>
+            </div>
+          </div>
+
+          <div class="font-semibold text-[white] text-2xl">
+            <h1>$${d.price.toLocaleString()}</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-[10px] text-[#155060] p-[10px]">
+        <div class="flex pl-[10px] text-sm gap-[8px] items-center">
+          <i class="far fa-clock"></i>
+          <h1 class="font-medium text-sm">${d.days} Days / ${d.days - 1} Nights . ${d.region}</h1>
+        </div>
+        <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
+          ${d.tagline}
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap gap-3 items-center justify-center p-[10px]">
+        <p class="text-[#155060] text-sm">Per person, double occupancy</p>
+        <button
+          data-view-details
+          data-id="${d.id}"
+          class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white md:font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
+        >
+          View Details
+        </button>
+      </div>
+    </div>`;
+}
+
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("sidebarOverlay");
-
 const openBtn = document.getElementById("openSidebar");
 const closeBtn = document.getElementById("closeSidebar");
 
-openBtn.addEventListener("click", function () {
+function showSidebar() {
   sidebar.classList.remove("translate-x-full");
   overlay.classList.remove("hidden");
-});
+}
 
-closeBtn.addEventListener("click", function () {
+function hideSidebar() {
   sidebar.classList.add("translate-x-full");
   overlay.classList.add("hidden");
-});
+}
 
-overlay.addEventListener("click", function () {
-  sidebar.classList.add("translate-x-full");
-  overlay.classList.add("hidden");
-});
+if (sidebar && overlay && openBtn && closeBtn) {
+  openBtn.addEventListener("click", showSidebar);
+  closeBtn.addEventListener("click", hideSidebar);
+  overlay.addEventListener("click", hideSidebar);
+}
 
+const grid = document.getElementById("destination-grid");
+const noResults = document.getElementById("no-destinations");
+
+function renderDestinations(list) {
+  if (!grid) return;
+  grid.innerHTML = list.map(cardHTML).join("");
+  if (noResults) {
+    noResults.style.display = list.length === 0 ? "block" : "none";
+  }
+}
+
+renderDestinations(destinations);
