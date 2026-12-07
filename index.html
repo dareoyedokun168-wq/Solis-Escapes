@@ -10,10 +10,10 @@
   </head>
   <body class="m-0 w-full overflow-x-hidden p-0">
     <header
-      class="h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover bg-center font-serif"
+      class="h-fit md:h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover  md:bg-center font-serif"
     >
       <div
-        class="text-white z-[90] bg-[#00000042] flex md:flex justify-between w-full items-center p-5 fixed"
+        class="text-white  z-[90] bg-[#00000042]  flex justify-between w-full items-center p-5 fixed"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -87,14 +87,14 @@
       </div>
 
       <div
-        class="justify-center flex-col flex px-[20px] pt-[70px] md:pt-[170px] items-center text-white space-y-4"
+        class="justify-center  pb-[30px]  flex-col flex px-[10px] md:px-[20px] pt-[140px] md:pt-[170px] items-center text-white space-y-4"
       >
         <p
-          class="rounded-full px-4 py-1 shadow-sm border backdrop-blur-xl md:font-bold text-sm"
+          class="rounded-full px-[6px]  md:px-4 py-1 shadow-sm border backdrop-blur-xl font-medium md:font-bold text-xs md:text-sm"
         >
           TAILOR-MADE JOURNEYS & COASTAL SANCTUARIES
         </p>
-        <h1 class="text-3xl md:text-7xl font-semibold">
+        <h1 class="text-xl md:text-7xl font-semibold">
           Your Next Adventure Awaits
         </h1>
 
@@ -105,14 +105,14 @@
             Find your Escape
           </h1>
           <div
-            class="bg-white space-y-1 md:space-x-5 text-black grid md:flex rounded-2xl w-full md:p-[20px]"
+            class="bg-white space-y-1 md:space-x-5 text-black grid md:flex rounded-2xl w-full p-[10px] md:p-[20px]"
           >
             <div
               class="flex w-full min-w-0 md:pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors rounded-2xl"
             >
               <div>
                 <i
-                  class="fa fa-search-location text-[#0F4C5C] text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[20px]"
+                  class="fa fa-search-location text-[#0F4C5C] text-xl md:text-3xl bg-[#e6e3e3] rounded-full p-[15px] md:p-[20px]"
                 ></i>
               </div>
 
@@ -132,7 +132,7 @@
             >
               <div>
                 <i
-                  class="far fa-calendar rounded-full bg-[#e6e3e3] p-[20px] text-xl text-[#0F4C5C]"
+                  class="far fa-calendar rounded-full bg-[#e6e3e3] p-[15px] md:p-[20px] text-xl text-[#0F4C5C]"
                 ></i>
               </div>
               <div>
@@ -148,12 +148,13 @@
             <div
               class="flex justify-between gap-3 md:gap-[60px] hover:bg-[#a09d9d2f] transition-colors rounded-2xl w-full min-w-0"
             >
-              <div class="flex gap-5 items-center w-full">
-                <div class="">
+              <div class="flex gap-[10px] items-center w-full">
+                <div>
                   <i
-                    class="fa fa-user-alt text-xl bg-[#e6e3e3] p-[20px] rounded-full"
+                    class="far fa-user text-xl bg-[#e6e3e3] p-[15px] md:p-[20px] rounded-full"
                   ></i>
                 </div>
+
                 <div>
                   <p class="text-xs text-[#0000006b] font-bold">TRAVELERS</p>
                   <select name="" id="" class="outline-none">
@@ -164,16 +165,19 @@
                     <option value="">4 Adults (Group)</option>
                   </select>
                 </div>
-              </div>
 
-              <button type="submit">
-                <i
-                  class="fa fa-search text-white text-2xl bg-[#ce1111be] rounded-full p-[20px]"
-                ></i>
-              </button>
+                <div>
+                  <button type="submit " class="">
+                    <i
+                      class="fa fa-search text-white text-2xl bg-[#ce1111be] rounded-full p-[10px] md:p-[20px]"
+                    ></i>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </header>
 
@@ -182,20 +186,22 @@
         <div class="md:flex items-center md:justify-between p-[20px]">
           <div class="md:space-y-2">
             <p
-              class="text-sm uppercase font-medium md:font-bold text-[#163851]"
+              class="text-sm md:uppercase font-medium md:font-bold text-[#163851]"
             >
               Curated Escapes
             </p>
 
             <h1
-              class="font-serif text-3xl md:text-5xl font-medium text-[#0F172A]"
+              class="font-serif text-2xl md:text-5xl font-medium text-[#0F172A]"
             >
               Trending Destinations
             </h1>
           </div>
 
           <div>
-            <p class="text-slate-600 font-sans md:font-semibold">
+            <p
+              class="text-slate-600 font-sans :font-semibold text-xs md:text-base"
+            >
               Handpicked itineraries blending architectural wonders,<br />
               secluded coastlines, and effortless private logistics.
             </p>
@@ -241,7 +247,7 @@
             </button>
           </div>
 
-          <div class="flex text-sm items-center gap-[3px]">
+          <div class="py-[10px] md: flex text-sm items-center gap-[3px] ">
             <h1 class="font-semibold text-[#155060b4]">Max Budget:</h1>
 
             <p id="buget-value" class="text-[#155060] font-bold">$3000</p>
@@ -334,12 +340,12 @@
           </div>
 
           <div class="space-y-[10px] text-[#155060] p-[10px]">
-            <div class="flex pl-[10px] text-sm gap-[8px] items-center">
+            <div class="flex text-sm gap-[8px] items-center">
               <i class="far fa-clock"></i>
               <h1 class="font-medium text-sm">7 Days/ 6 Nights . Europe</h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
               Whitewashed Oia Suites & Caldera Sunset Sailing
             </h1>
           </div>
@@ -350,7 +356,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white md:font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -421,7 +427,7 @@
               <h1 class="font-medium text-sm">8 Days/ 7 Nights . Asia</h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
               Ancient Temples, Bamboo Groves & Kaiseki Ryokans
             </h1>
           </div>
@@ -432,7 +438,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -505,7 +511,7 @@
               </h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
               Sacred Valley Sanctuaries & Sunrise Over the Andes
             </h1>
           </div>
@@ -516,7 +522,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -588,7 +594,7 @@
               <h1 class="font-medium text-sm">8 Days/ 7 Nights . Africa</h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class=" pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
               Powder-White Sands, Spice Plantations & Coral<br />
               Atolls
             </h1>
@@ -600,7 +606,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -671,7 +677,7 @@
               <h1 class="font-medium text-sm">7 Days/ 6 Nights . Europe</h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class="pb-[10px] md:pb-[20px]   text-[#155060c9] border-b text-center border-[#00000028] text-xs md:text-base">
               Positano Cliffside Villas & Private Capri Yachting
             </h1>
           </div>
@@ -682,7 +688,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -753,7 +759,7 @@
               <h1 class="font-medium text-sm">9 Days/ 8 Nights . Asia</h1>
             </div>
 
-            <h1 class="pb-[20px] border-b text-center border-[#00000028]">
+            <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028]   text-[#155060c9] text-xs md:text-base">
               Ubud Jungle Infinity Pools & Uluwatu Ocean Cliffs
             </h1>
           </div>
@@ -764,7 +770,7 @@
             <p class="text-[#155060] text-sm">Per person, double occupancy</p>
             <button
               data-view-details
-              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl px-[15px] py-[7px]"
+              class="bg-[#153C46] hover:bg-[#F86A4B] cursor-pointer text-white font-semibold rounded-xl p-[6px] md:px-[15px] md:py-[7px]"
             >
               View Details
             </button>
@@ -1043,7 +1049,7 @@
       </section>
     </main>
 
-    <footer class="bg-[#0F172A] text-white p-[40px]">
+    <footer class="bg-[#0F172A] text-white p-[20px] md:p-[40px]">
       <div
         class="grid md:flex justify-between w-full pb-[40px] border-b border-[#ffffff3f]"
       >
