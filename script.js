@@ -180,3 +180,48 @@ function renderDestinations(list) {
 }
 
 renderDestinations(destinations);
+
+if (grid) {
+  let activeCategory = "All";
+
+  const budgetRange = document.getElementById("budget-range");
+  const budgetValue = document.getElementById("budget-value");
+  const searchInput = document.getElementById("destination-search");
+  const SortSelect = document.getElementById("sort-select");
+
+  function applyFilters() {
+    const maxBudget = Number(budgetRange.value);
+    const query = searchInput.value.trim().toLowerCase();
+
+    const list = destinations.filter(function (d) {
+      return (
+        (activeCategory === "All" || d.category === activeCategory) &&
+        d.price <= maxBudget &&
+        d.name.toLowerCase().includes(query)
+      );
+    });
+
+    if (SortSelect.value === "price-low")
+      list.sort((a, b) => a.price - b.price);
+    if (SortSelect.value === "price-high")
+      list.sort((a, b) => b.price - a.price);
+    if (SortSelect.value === "rating") list.sort((a, b) => b.rating - a.rating);
+
+    renderDestinations(list);
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeCategory = btn.dataset.filter.trim();
+      applyFilters();
+    });
+  });
+
+  budgetRange.addEventListener("input", function () {
+    budgetValue.textContent = "$" + budgetRange.value;
+    applyFilters();
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  SortSelect.addEventListener("change", applyFilters);
+}
