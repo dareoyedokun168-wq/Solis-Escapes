@@ -4,16 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solis Escape</title>
-    <script src="tailwind.js"></script>
-    <script src="icons/all.min.js"></script>
     <link rel="stylesheet" href="icons/all.min.css" />
+    <script src="icons/all.min.js"></script>
+    <script src="tailwind.js"></script>
   </head>
   <body class="m-0 w-full overflow-x-hidden p-0">
     <header
       class="h-fit md:h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover md:bg-center font-serif"
     >
       <div
-        class="text-white z-[90] bg-[#00000042] flex justify-between w-full items-center p-5 fixed"
+        id="navbar"
+        class="text-white z-[90] bg-[#00000042] flex justify-between w-full items-center p-5 fixed transition-all duration-300 to-black"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -26,7 +27,10 @@
         </div>
 
         <nav>
-          <ul class="hidden md:flex gap-4 font-semibold font-sans">
+          <ul
+            id="nav-links"
+            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 top-full md:bg-transparent px-6 py-5 md:p-0 bg-[#163D47] gap-4 font-semibold font-sans"
+          >
             <li>
               <a
                 href="destination.html"
@@ -61,7 +65,7 @@
         <div class="gap-4 items-center font-sans flex">
           <button
             id="header-book"
-            class="hidden bg-[#0a0a50ad] md:flex shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
+            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 md:bg-transparent bg-[#0a0a50ad] shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
           >
             Book Now
           </button>
@@ -72,19 +76,23 @@
             ></i>
             <span
               id="wishlist-count"
-              class="absolute -top-1 -right-2 bg-[#F86A4B] text-white text-xs rounded-full px-2 py-[2px]"
+              class="absolute -top-1 -right-2 bg-[#F86A4B] text-white text-xs rounded-full px-2 py-[2px] transition-transform duration-200"
             >
               0
             </span>
           </button>
 
           <button
+            id="mobile-menu-btn"
+            aria-label="Toggle menu"
             class="flex md:hidden outline-none bg-[#09323D] cursor-pointer rounded-xl text-xl"
           >
             <i class="fa fa-navicon p-[10px]"> </i>
           </button>
         </div>
       </div>
+
+      <div></div>
 
       <div
         class="justify-center pb-[30px] flex-col flex px-[10px] md:px-[20px] pt-[140px] md:pt-[170px] items-center text-white space-y-4"
@@ -167,7 +175,11 @@
                 </div>
 
                 <div>
-                  <button type="submit " class="">
+                  <button
+                    type="button"
+                    id="search-btn"
+                    class="transition-transform active:scale-95"
+                  >
                     <i
                       class="fa fa-search text-white text-2xl bg-[#ce1111be] rounded-full p-[10px] md:p-[20px]"
                     ></i>
@@ -264,7 +276,8 @@
 
           <div class="flex gap-[10px] items-center">
             <p class="font-semibold text-[#155060b4]">Sort by:</p>
-            <select id="sort-select"
+            <select
+              id="sort-select"
               class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[30px] font-semibold outline-[2px] outline-[#155060] text-[#155060]"
             >
               <option value="Featured">Featured</option>
@@ -278,15 +291,15 @@
 
       <section
         id="destination-grid"
-        class="p-[20px] md:p-[60px] gap-[30px] grid grid-cols-1 md:grid-cols-3">
-      </section>
-          <p
-          id="no-destinations"
-          style="display: none"
-          class="text-center text-[#155060] text-2xl font-semibold"
-        >
-          No destinations match your search.
-        </p>
+        class="p-[20px] md:p-[60px] gap-[30px] grid grid-cols-1 md:grid-cols-3"
+      ></section>
+      <p
+        id="no-destinations"
+        style="display: none"
+        class="text-center text-[#155060] text-2xl font-semibold"
+      >
+        No destinations match your search.
+      </p>
       <section class="p-[10px] md:p-[40px]">
         <div
           class="bg-[#153C46] justify-between md:mx-[10px] rounded-3xl gap-[10px] shadow p-[40px] grid md:flex items-center"
@@ -365,13 +378,13 @@
         </div>
 
         <div
-          class="grid md:flex p-[30px] items-center gap-[30px] justify-center"
+          class="grid md:flex p-[30px] items-center gap-[30px] justify-center "
         >
-          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative">
+          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer">
             <img
               src="img/greece.jpeg"
               alt=""
-              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover"
+              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out "
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#F86A4B] px-[10px] py-[2px] rounded-3xl"
@@ -381,7 +394,7 @@
               </h1>
             </div>
 
-            <div class="absolute right-4 left-4 bottom-6 items-center">
+            <div class="absolute right-4 left-4 bottom-2 items-center to-black from-black">
               <div class="text-[white] space-y-2">
                 <p class="md:text-lg">7 Days . Aegean Sea</p>
                 <h1 class="font-serif text-xl md:text-2xl font-medium">
@@ -404,11 +417,11 @@
             </div>
           </div>
 
-          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative">
+          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden  cursor-pointer ">
             <img
               src="img/Tanzanian.avif"
               alt=""
-              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover"
+              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out"
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#1E6072] px-[10px] py-[2px] shadow-md rounded-3xl"
@@ -418,7 +431,7 @@
               </h1>
             </div>
 
-            <div class="absolute right-4 left-4 bottom-6">
+            <div class="absolute right-4 left-4 bottom-2">
               <div class="text-[white] space-y-2">
                 <p class="md:text-lg">7 Days . Aegean Sea</p>
                 <h1 class="font-serif text-xl md:text-2xl font-medium">

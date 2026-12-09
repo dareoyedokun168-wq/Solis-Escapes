@@ -3,28 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="icons/all.min.css" />
+    <title>Booking</title>
+    <link rel="stylesheet" href="icons/all.min.css">
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
   <body>
-   
-        <form id="booking-form">
-          <input name="destination" type="text" placeholder="Destination" required />
+    <form id="booking-form">
+      <input
+        name="destination"
+        type="text"
+        placeholder="Destination"
+        required
+      />
 
-          <input name="startDate" type="date" required>
-          <input name="travelers" type="number" min="1" value="2" required>
-          <input name="name" type="text" placeholder="Full name" required>
-          <input name="email" type="email" placeholder="Email Address" required>
-          <button type="submit">
-              Confirm Booking Request
-          </button>
+      <input name="startDate" type="date" required />
+      <input name="travelers" type="number" min="1" value="2" required />
+      <input name="name" type="text" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email Address" required />
+      <button type="submit">Confirm Booking Request</button>
 
-          <p id="booking-message"></p>
-        </form>
-
-   
+      <p id="booking-message"></p>
+    </form>
 
     <script src="script.js"></script>
   </body>

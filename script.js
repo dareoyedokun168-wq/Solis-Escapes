@@ -73,27 +73,60 @@ const destinations = [
   },
 ];
 
-function cardHTML(d) {
+function getWishlist() {
+  try {
+    return JSON.parse(localStorage.getItem("wishlist")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function setWishlist(list) {
+  try {
+    localStorage.setItem("wishlist", JSON.stringify(list));
+  } catch {}
+}
+
+function updateWishlistCount() {
+  const badge = document.getElementById("wishlist-count");
+  if (!badge) return;
+  const count = getWishlist().length;
+  badge.textContent = count;
+  badge.classList.toggle("scale-0", count === 0);
+}
+
+function heartHTML(id, name, saved) {
   return `
-    <div class="rounded-3xl shadow-2xl">
+      <button
+       type="button"
+      data-save-destination
+      data-id="${id}"
+      aria-label="Save ${name}"
+      aria-pressed="${saved}"
+      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#F5F8FA] text-xl transition-transform hover:text-[#F86A4B] active:scale-90 ${saved ? "text-[#F86A4B]" : "text-[#155060]"}">
+    <i class="${saved ? "fas" : "far"} fa-heart pointer-events-none"></i>
+      </button>`;
+}
+
+function cardHTML(d) {
+  const saved = getWishlist().includes(d.id);
+  return `
+    <div class="group overflow-hidden rounded-3xl  shadow-sm hover:shadow-2xl transition-all duration-300">
       <div class="relative cursor-pointer overflow-hidden rounded-t-3xl">
         <img
           data-view-details
           data-id="${d.id}"
           src="${d.img}"
           alt="${d.name}"
-          class="rounded-t-3xl object-cover h-[250px] w-full transition-transform hover:scale-105 duration-700 ease-in-out"
-        />
+          class="rounded-t-3xl object-cover h-[250px] w-full transition-transform group-hover:scale-105 duration-700 ease-in-out"
+        /> 
+        <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#09323d] via-transparent to-[#0000008e]"> </div>
 
         <div class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between">
           <h1 class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]">
             ${d.category}
           </h1>
-          <i
-            data-save-destination
-            data-id="${d.id}"
-            class="far fa-heart p-[10px] text-xl hover:text-[#F86A4B] bg-[#F5F8FA] rounded-full cursor-pointer"
-          ></i>
+         ${heartHTML(d.id, d.name, saved)}
         </div>
 
         <div class="flex absolute items-center right-4 left-4 bottom-9 justify-between">
@@ -210,18 +243,44 @@ if (grid) {
     renderDestinations(list);
   }
 
-  document.querySelectorAll("[data-filter]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeCategory = btn.dataset.filter.trim();
-      applyFilters();
-    });
-  });
-
   budgetRange.addEventListener("input", function () {
     budgetValue.textContent = "$" + budgetRange.value;
     applyFilters();
   });
 
+  const pillButtons = document.querySelectorAll("[data-filter]");
+
+  function setActivePill() {
+    pillButtons.forEach(function (btn) {
+      const active = btn.dataset.filter.trim() === activeCategory;
+      btn.classList.toggle("bg-[#155060]", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("bg-[#FAF6F0]", !active);
+      btn.classList.toggle("text-[#000000e0]", !active);
+    });
+  }
+
+  pillButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeCategory = btn.dataset.filter.trim();
+      setActivePill();
+      applyFilters();
+    });
+  });
+
+  setActivePill();
+
   searchInput.addEventListener("input", applyFilters);
   SortSelect.addEventListener("change", applyFilters);
+}
+
+const menuBtn = document.getElementById("mobile-menu-btn");
+const navLinks = document.getElementById("nav-links");
+const headerBook = document.getElementById("header-book");
+if (menuBtn && navLinks && headerBook) {
+  menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("hidden");
+    navLinks.classList.toggle("flex");
+    headerBook.classList.toggle("hidden");
+  });
 }
