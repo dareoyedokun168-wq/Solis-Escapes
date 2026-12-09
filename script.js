@@ -292,7 +292,7 @@ if (navbar) {
     navbar.classList.toggle("bg-[#00000042]", !scrolled);
     navbar.classList.toggle("bg-[#09323D]/95", scrolled);
     navbar.classList.toggle("backdrop-blur-md", scrolled);
-    (navbar.classList.toggle("shadow-lg", scrolled));
+    navbar.classList.toggle("shadow-lg", scrolled);
   }
   window.addEventListener("scroll", updateNavbar, { passive: true });
   updateNavbar();
@@ -329,3 +329,29 @@ document.addEventListener("click", function (e) {
 });
 
 updateWishlistCount();
+
+const savedTab = document.getElementById("tab-saved");
+const confirmedTab = document.getElementById("tab-confirmed");
+const savedPanel = document.getElementById("sidebar-saved");
+const confirmedPanel = document.getElementById("sidebar-confirmed");
+
+function savedItemHTML(d) {
+  return `
+    <div class="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+      <img src="${d.img}" alt="${d.name}" class="h-16 w-16 flex-none rounded-xl object-cover" />
+      <div class="min-w-0 flex-1">
+        <h3 class="truncate font-serif text-lg font-semibold text-[#155060]">${d.name}</h3>
+        <p class="text-xs text-slate-500">${d.days} Days . ${d.region}</p>
+        <p class="text-sm font-semibold text-[#155060]">$${d.price.toLocaleString()}</p>
+      </div>
+      <button
+        type="button"
+        data-remove-saved
+        data-id="${d.id}"
+        aria-label="Remove ${d.name}"
+        class="flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-full bg-[#FAF6F0] text-[#155060] transition-colors hover:bg-[#F86A4B] hover:text-white"
+      >
+        <i class="fa fa-times pointer-events-none"></i>
+      </button>
+    </div>`;
+}
