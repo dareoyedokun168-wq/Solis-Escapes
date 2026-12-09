@@ -10,11 +10,11 @@
   </head>
   <body class="m-0 w-full overflow-x-hidden p-0">
     <header
-      class="h-fit md:h-screen bg-[url('img/sea.jpeg')] bg-black bg-cover md:bg-center font-serif"
+      class="h-fit md:h-screen bg-[url('img/sea.jpeg')] bg-cover md:bg-center font-serif"
     >
       <div
         id="navbar"
-        class="text-white z-[90] bg-[#00000042] flex justify-between w-full items-center p-5 fixed transition-all duration-300 to-black"
+        class="text-white z-[90]  flex justify-between w-full items-center p-5 fixed transition-all duration-300"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -65,7 +65,7 @@
         <div class="gap-4 items-center font-sans flex">
           <button
             id="header-book"
-            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 md:bg-transparent bg-[#0a0a50ad] shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
+            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 bg-[] md:bg-[#0a0a50ad] shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
           >
             Book Now
           </button>
@@ -397,7 +397,7 @@
             <div class="absolute right-4 left-4 bottom-2 items-center to-black from-black">
               <div class="text-[white] space-y-2">
                 <p class="md:text-lg">7 Days . Aegean Sea</p>
-                <h1 class="font-serif text-xl md:text-2xl font-medium">
+                <h1 class="font-serif text-xl md:text-2xl font-medium ">
                   Santorini, caldera cliffside Retreats
                 </h1>
               </div>
@@ -685,7 +685,7 @@
 
     <div
       id="sidebar"
-      class="fixed w-full md:w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0]"
+      class="fixed w-full md:w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0] overflow-y-auto "
     >
       <div
         class="flex justify-between items-center border-b p-[20px] border-[#0000004f] bg-white"
@@ -704,18 +704,30 @@
           >
             <i class="fa fa-times"></i>
           </button>
+
         </div>
       </div>
 
       <div
-        class="flex p-[15px] justify-center gap-[50px] border-b border-[#0000002c] bg-white"
-      >
+        class="flex p-[15px] justify-center gap-[50px] border-b border-[#0000002c] bg-white">
         <div class="text-lg font-medium text-[#163b46a1]">
-          <button class="   ">Saved Trips (1)</button>
+          <button id="tab-saved" class="cursor-pointer border-b-2 border-transparent pb-1 outline-none">Saved Trips (0)</button>
         </div>
 
         <div class="text-lg font-medium text-[#163b46a1]">
-          <button>Confirmed (0)</button>
+          <button id="tab-confirmed" class=" cursor-pointer border-b-2 border-transparent pb-1 outline-none">Confirmed (0)</button>
+        </div>
+      </div>
+      <div id="sidebar-saved" class="space-y-3 p-[15px]"></div>
+
+      <div id="sidebar-confirmed" class="p-[15px] ">
+        <div class="bg-white rounded-3xl p-[32px] text-center shadow-lg">
+           <p class="font-serif text-xl font-semibold text-[#155060]">
+          No Confirmed trips
+        </p>
+        <p class="text-sm text-[#475569]">
+          Booked trips will show up here
+        </p>
         </div>
       </div>
     </div>

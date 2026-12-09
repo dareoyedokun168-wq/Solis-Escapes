@@ -103,7 +103,7 @@ function heartHTML(id, name, saved) {
       data-id="${id}"
       aria-label="Save ${name}"
       aria-pressed="${saved}"
-      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#F5F8FA] text-xl transition-transform hover:text-[#F86A4B] active:scale-90 ${saved ? "text-[#F86A4B]" : "text-[#155060]"}">
+      class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#F5F8FA] text-xl transition-transform   active:scale-90 ${saved ? "text-[#F86A4B]" : "text-[#155060]"}">
     <i class="${saved ? "fas" : "far"} fa-heart pointer-events-none"></i>
       </button>`;
 }
@@ -284,3 +284,48 @@ if (menuBtn && navLinks && headerBook) {
     headerBook.classList.toggle("hidden");
   });
 }
+
+const navbar = document.getElementById("navbar");
+if (navbar) {
+  function updateNavbar() {
+    const scrolled = window.scrollY > 40;
+    navbar.classList.toggle("bg-[#00000042]", !scrolled);
+    navbar.classList.toggle("bg-[#09323D]/95", scrolled);
+    navbar.classList.toggle("backdrop-blur-md", scrolled);
+    (navbar.classList.toggle("shadow-lg", scrolled));
+  }
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  updateNavbar();
+}
+
+const searchBtn = document.getElementById("search-btn");
+const destinationsSection = document.getElementById("destinations");
+if (searchBtn && destinationsSection) {
+  searchBtn.addEventListener("click", function () {
+    destinationsSection.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-save-destination]");
+  if (!btn) return;
+
+  const id = btn.dataset.id;
+  const d = destinations.find(function (x) {
+    return x.id === id;
+  });
+  const list = getWishlist();
+  const wasSaved = list.includes(id);
+
+  setWishlist(
+    wasSaved
+      ? list.filter(function (x) {
+          return x !== id;
+        })
+      : [...list, id],
+  );
+  btn.outerHTML = heartHTML(id, d ? d.name : "destinations", !wasSaved);
+  updateWishlistCount();
+});
+
+updateWishlistCount();
