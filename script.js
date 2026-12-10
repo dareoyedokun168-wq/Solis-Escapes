@@ -290,7 +290,7 @@ if (navbar) {
   function updateNavbar() {
     const scrolled = window.scrollY > 40;
     navbar.classList.toggle("bg-[#00000042]", !scrolled);
-    navbar.classList.toggle("bg-[#09323D]/95", scrolled);
+    navbar.classList.toggle("bg-[#163D47]/95", scrolled);
     navbar.classList.toggle("backdrop-blur-md", scrolled);
     navbar.classList.toggle("shadow-lg", scrolled);
   }

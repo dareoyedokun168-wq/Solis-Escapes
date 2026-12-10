@@ -14,7 +14,7 @@
     >
       <div
         id="navbar"
-        class="text-white z-[90] flex justify-between w-full items-center p-5 fixed transition-all duration-300"
+        class="text-white   z-[90] flex justify-between w-full items-center p-5 fixed transition-all duration-300"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -29,7 +29,7 @@
         <nav>
           <ul
             id="nav-links"
-            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 top-full md:bg-transparent px-6 py-5 md:p-0 bg-[#163D47] gap-4 font-semibold font-sans"
+            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 top-full md:bg-transparent px-6 pt-5 pb-[50px] md:p-0 bg-[#163D47] gap-4 font-semibold font-sans"
           >
             <li>
               <a
@@ -63,12 +63,16 @@
         </nav>
 
         <div class="gap-4 items-center font-sans flex">
-          <button
+          <div 
+          class="rounded-xl">
+             <button
             id="header-book"
-            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 bg-[] md:bg-[#0a0a50ad] shadow-sm rounded-xl px-[18px] py-[9px] font-semibold md:font-bold text-sm border-[#ffffff4b] cursor-pointer"
+            class="inset-x-0 absolute md:static hidden md:flex flex-col  md:flex-row top-[268px] bg-[#F86A4B] md:bg-[#0a0a50] shadow-sm rounded-xl px-[18px] py-[10px] md:py-[9px] font-bold text-sm border-[#ffffff4b] cursor-pointer"
           >
             Book Now
           </button>
+          </div>
+         
 
           <button id="openSidebar" class="outline-none relative cursor-pointer">
             <i
@@ -92,7 +96,7 @@
         </div>
       </div>
 
-      <div></div>
+    
 
       <div
         class="justify-center pb-[30px] flex-col flex px-[10px] md:px-[20px] pt-[140px] md:pt-[170px] items-center text-white space-y-4"
@@ -378,7 +382,7 @@
         </div>
 
         <div
-          class="grid md:flex p-[30px] items-center gap-[30px] justify-center"
+          class="grid md:flex p-[10px] md:p-[30px] items-center gap-[30px] justify-center"
         >
           <div
             class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer"
@@ -386,7 +390,7 @@
             <img
               src="img/greece.jpeg"
               alt=""
-              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out"
+              class="rounded-3xl h-[300px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out"
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#F86A4B] px-[10px] py-[2px] rounded-3xl"
