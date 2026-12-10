@@ -327,6 +327,7 @@ document.addEventListener("click", function (e) {
   btn.outerHTML = heartHTML(id, d ? d.name : "destinations", !wasSaved);
   updateWishlistCount();
   renderSidebar();
+  renderWishlist();
 });
 
 updateWishlistCount();
@@ -423,3 +424,23 @@ document.addEventListener("click", function (e) {
   renderSidebar();
   if (typeof renderWishlist === "function") renderWishlist();
 });
+
+
+const wishlistGrid = document.getElementById("wishlist-grid");
+const emptyWishlist = document.getElementById("empty-wishlist");
+
+function renderWishlist() {
+  if (!wishlistGrid) return;
+
+  const savedIds = getWishlist();
+  const list = destinations.filter(function (d) {
+    return savedIds.includes(d.id); 
+  });
+
+  wishlistGrid.innerHTML = list.map(cardHTML).join("");
+  if (emptyWishlist) {
+    emptyWishlist.style.display = list.length === 0 ? "block" : "none";
+  }
+}
+
+renderWishlist();

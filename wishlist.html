@@ -3,24 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-   <link rel="stylesheet" href="icons/all.min.css">
-      <script src="icons/all.min.js"></script>
+    <title>Wishlist</title>
+    <link rel="stylesheet" href="icons/all.min.css" />
+    <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
-  <body>
-    <section class="p-10">
-      <h1>your Saved Escapes</h1>
+  <body class="bg-[#FAF6F0] text-[#155060]">
+    <section class="max-w-7xl p-[20px] md:p-[60px] mx-auto">
+      <a
+        href="index.html"
+        class="text-sm font-semibold transition-colors hover:text-[#F86A4B]"
+        >&larr; Back to destinations</a
+      >
+      <h1 class="font-serif text-4xl  md:text-5xl font-bold py-[9px] ">Your saved escapes</h1>
+      <p class="text-[#0c313bb2]">Tap a heart to remove a destination from this list.</p>
 
-      <div
-        id="wishlist-grid"
-        class="grid grid-cols-1 md:grid-col-3 gap-6 mt-8"
-      ></div>
-      <p id="empty-wishlist" class="text-center p-10">
-        you haven't saved any destinations yet.
-      </p>
+      <div id="wishlist-grid" class="py-[34px] grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      <div id="empty-wishlist" class="rounded-3xl bg-white p-10 text-center shadow-md">
+        <p class="font-serif text-2xl font-bold pb-1">Nothing saved yet</p>
+        <p class="text-sm text-[#0c313bb2] pb-[20px]">Tap the heart on any destination to keep it here.</p>
+        <a href="index.html#destinations" class="inline-block  text-sm font-semibold text-white px-[26px] py-[10px] bg-[#153C46] transition-colors hover:bg-[#F86A4B] rounded-xl"> Explore destinations</a>
+      </div>
     </section>
     <script src="script.js"></script>
   </body>
 </html>
-
