@@ -10,11 +10,11 @@
   </head>
   <body class="m-0 w-full overflow-x-hidden p-0">
     <header
-      class="h-fit md:h-screen bg-[url('img/sea.jpeg')] bg-cover md:bg-center font-serif"
+      class="h-fit md:h-screen bg-[linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)) bg-[url('img/sea.jpeg')] bg-cover md:bg-center font-serif"
     >
       <div
         id="navbar"
-        class="text-white z-[90]  flex justify-between w-full items-center p-5 fixed transition-all duration-300"
+        class="text-white z-[90] flex justify-between w-full items-center p-5 fixed transition-all duration-300"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -378,13 +378,15 @@
         </div>
 
         <div
-          class="grid md:flex p-[30px] items-center gap-[30px] justify-center "
+          class="grid md:flex p-[30px] items-center gap-[30px] justify-center"
         >
-          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer">
+          <div
+            class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer"
+          >
             <img
               src="img/greece.jpeg"
               alt=""
-              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out "
+              class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out"
             />
             <div
               class="absolute w-fit right-4 left-4 top-3 bg-[#F86A4B] px-[10px] py-[2px] rounded-3xl"
@@ -394,10 +396,12 @@
               </h1>
             </div>
 
-            <div class="absolute right-4 left-4 bottom-2 items-center to-black from-black">
+            <div
+              class="absolute right-4 left-4 bottom-2 items-center to-black from-black"
+            >
               <div class="text-[white] space-y-2">
                 <p class="md:text-lg">7 Days . Aegean Sea</p>
-                <h1 class="font-serif text-xl md:text-2xl font-medium ">
+                <h1 class="font-serif text-xl md:text-2xl font-medium">
                   Santorini, caldera cliffside Retreats
                 </h1>
               </div>
@@ -417,7 +421,9 @@
             </div>
           </div>
 
-          <div class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden  cursor-pointer ">
+          <div
+            class="w-full min-w-0 rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer"
+          >
             <img
               src="img/Tanzanian.avif"
               alt=""
@@ -685,7 +691,7 @@
 
     <div
       id="sidebar"
-      class="fixed w-full md:w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0] overflow-y-auto "
+      class="fixed w-full md:w-[440px] h-full top-0 right-0 z-[100] translate-x-full transition-transform duration-300 bg-[#FAF6F0] overflow-y-auto"
     >
       <div
         class="flex justify-between items-center border-b p-[20px] border-[#0000004f] bg-white"
@@ -704,30 +710,38 @@
           >
             <i class="fa fa-times"></i>
           </button>
-
         </div>
       </div>
 
       <div
-        class="flex p-[15px] justify-center gap-[50px] border-b border-[#0000002c] bg-white">
+        class="flex p-[15px] justify-center gap-[50px] border-b border-[#0000002c] bg-white"
+      >
         <div class="text-lg font-medium text-[#163b46a1]">
-          <button id="tab-saved" class="cursor-pointer border-b-2 border-transparent pb-1 outline-none">Saved Trips (0)</button>
+          <button
+            id="tab-saved"
+            class="cursor-pointer border-b-2 border-transparent pb-1 outline-none"
+          >
+            Saved Trips (0)
+          </button>
         </div>
 
         <div class="text-lg font-medium text-[#163b46a1]">
-          <button id="tab-confirmed" class=" cursor-pointer border-b-2 border-transparent pb-1 outline-none">Confirmed (0)</button>
+          <button
+            id="tab-confirmed"
+            class="cursor-pointer border-b-2 border-transparent pb-1 outline-none"
+          >
+            Confirmed (0)
+          </button>
         </div>
       </div>
       <div id="sidebar-saved" class="space-y-3 p-[15px]"></div>
 
-      <div id="sidebar-confirmed" class="p-[15px] ">
+      <div id="sidebar-confirmed" class="p-[15px]">
         <div class="bg-white rounded-3xl p-[32px] text-center shadow-lg">
-           <p class="font-serif text-xl font-semibold text-[#155060]">
-          No Confirmed trips
-        </p>
-        <p class="text-sm text-[#475569]">
-          Booked trips will show up here
-        </p>
+          <p class="font-serif text-xl font-semibold text-[#155060]">
+            No Confirmed trips
+          </p>
+          <p class="text-sm text-[#475569]">Booked trips will show up here</p>
         </div>
       </div>
     </div>

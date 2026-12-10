@@ -326,6 +326,7 @@ document.addEventListener("click", function (e) {
   );
   btn.outerHTML = heartHTML(id, d ? d.name : "destinations", !wasSaved);
   updateWishlistCount();
+  renderSidebar();
 });
 
 updateWishlistCount();
@@ -355,3 +356,70 @@ function savedItemHTML(d) {
       </button>
     </div>`;
 }
+function setSidebarTab(tab) {
+  const showSaved = tab === "saved";
+  savedPanel.classList.toggle("hidden", !showSaved);
+  confirmedPanel.classList.toggle("hidden", showSaved);
+
+  savedTab.classList.toggle("text-[#155060]", showSaved);
+  savedTab.classList.toggle("border-[#F86A4B]", showSaved);
+  savedTab.classList.toggle("border-transparent", !showSaved);
+
+  confirmedTab.classList.toggle("text-[#155060]", !showSaved);
+  confirmedTab.classList.toggle("border-[#F86A4B]", !showSaved);
+  confirmedTab.classList.toggle("border-transparent", showSaved);
+}
+
+function renderSidebar() {
+  if (!savedPanel) return;
+
+  const savedIds = getWishlist();
+  const saved = destinations.filter(function (d) {
+    return savedIds.includes(d.id);
+  });
+
+  savedTab.textContent = "Saved Trips (" + saved.length + ")";
+  savedPanel.innerHTML = saved.length
+    ? saved.map(savedItemHTML).join("")
+    : `<div class="rounded-2xl bg-white p-8 text-center shadow-sm">
+     <p class="font-serif text-xl font-semibold text-[#155060]">Nothing Saved yet</p>
+     <p class="text-sm text-[#475569]">Tap the heart on any destination to keep it here.</p>
+     </div>`;
+}
+
+if (savedTab && confirmedTab && savedPanel && confirmedPanel) {
+  savedTab.addEventListener("click", function () {
+    setSidebarTab("saved");
+  });
+  confirmedTab.addEventListener("click", function () {
+    setSidebarTab("confirmed");
+  });
+  setSidebarTab("saved");
+  renderSidebar();
+}
+
+document.addEventListener("click", function (e) {
+  const removeBtn = e.target.closest("[data-remove-saved]");
+  if (!removeBtn) return;
+
+  const id = removeBtn.dataset.id;
+  const d = destinations.find(function (x) {
+    return x.id === id;
+  });
+
+  setWishlist(
+    getWishlist().filter(function (x) {
+      return x !== id;
+    }),
+  );
+
+  document
+    .querySelectorAll('[data-save-destination][data-id="' + id + '"]')
+    .forEach(function (b) {
+      b.outerHTML = heartHTML(id, d ? d.name : "destinations", false);
+    });
+
+  updateWishlistCount();
+  renderSidebar();
+  if (typeof renderWishlist === "function") renderWishlist();
+});
