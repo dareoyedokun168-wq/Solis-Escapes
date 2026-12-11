@@ -112,7 +112,7 @@ function cardHTML(d) {
   const saved = getWishlist().includes(d.id);
   return `
     <div class="group overflow-hidden rounded-3xl  shadow-sm hover:shadow-2xl transition-all duration-300">
-      <div class="relative cursor-pointer overflow-hidden rounded-t-3xl">
+      <div data-view-details data-id="{d.id}" class="relative cursor-pointer overflow-hidden rounded-t-3xl">
         <img
           data-view-details
           data-id="${d.id}"
@@ -425,7 +425,6 @@ document.addEventListener("click", function (e) {
   if (typeof renderWishlist === "function") renderWishlist();
 });
 
-
 const wishlistGrid = document.getElementById("wishlist-grid");
 const emptyWishlist = document.getElementById("empty-wishlist");
 
@@ -434,7 +433,7 @@ function renderWishlist() {
 
   const savedIds = getWishlist();
   const list = destinations.filter(function (d) {
-    return savedIds.includes(d.id); 
+    return savedIds.includes(d.id);
   });
 
   wishlistGrid.innerHTML = list.map(cardHTML).join("");
@@ -444,3 +443,35 @@ function renderWishlist() {
 }
 
 renderWishlist();
+
+document.addEventListener("click", function (e) {
+  if (e.target.closest("[data-save-destination]")) return;
+  const view = e.target.closest("[data-view-details]");
+  if (!view) return;
+  location.href = "destination-details.html?id" + view.dataset.id;
+});
+
+const detailsRoot = document.getElementById("details-root");
+
+function renderDetails() {
+  if (!detailsRoot) return;
+
+  const id = new URLSearchParams(location.search).get("id");
+  const d = destinations.find(function (x) {
+    return x.id === id;
+  });
+
+  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations`;
+
+  if (!d) {
+    detailsRoot.innerHTML = `${back} s
+    <div class="mt-8 rounded-3xl bg-white p-10 text-center shadow-md">
+    <p class="pb-1 font-serif text-2xl font-bold">Destinations not found</p>
+    <p class="text-sm text-[#0c313bb2]" >That link doesn't match any of our escapes.</p>
+    </div>`;
+    return;
+  }
+
+  document.title = d.name + " | Solis Escapes";
+  const saved = getWishlist().includes(d.id);
+}
