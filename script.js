@@ -112,7 +112,7 @@ function cardHTML(d) {
   const saved = getWishlist().includes(d.id);
   return `
     <div class="group overflow-hidden rounded-3xl  shadow-sm hover:shadow-2xl transition-all duration-300">
-      <div data-view-details data-id="{d.id}" class="relative cursor-pointer overflow-hidden rounded-t-3xl">
+      <div data-view-details data-id="${d.id}" class="relative cursor-pointer overflow-hidden rounded-t-3xl">
         <img
           data-view-details
           data-id="${d.id}"
@@ -448,7 +448,7 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("[data-save-destination]")) return;
   const view = e.target.closest("[data-view-details]");
   if (!view) return;
-  location.href = "destination-details.html?id" + view.dataset.id;
+  location.href = "destination-details.html?id=" + view.dataset.id;
 });
 
 const detailsRoot = document.getElementById("details-root");
@@ -461,10 +461,10 @@ function renderDetails() {
     return x.id === id;
   });
 
-  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations`;
+  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations></a>`;
 
   if (!d) {
-    detailsRoot.innerHTML = `${back} s
+    detailsRoot.innerHTML = `${back} 
     <div class="mt-8 rounded-3xl bg-white p-10 text-center shadow-md">
     <p class="pb-1 font-serif text-2xl font-bold">Destinations not found</p>
     <p class="text-sm text-[#0c313bb2]" >That link doesn't match any of our escapes.</p>
@@ -474,4 +474,60 @@ function renderDetails() {
 
   document.title = d.name + " | Solis Escapes";
   const saved = getWishlist().includes(d.id);
+
+  detailsRoot.innerHTML = `
+  ${back} 
+  <div class="grid gap-8 lg:grid-cols-5">
+   <div class="relative overflow-hidden rounded-3xl shadow-sm lg:col-span-3">
+   <img src="${d.img}" alt="${d.name}" class="h-[320px] w-full object-cover md:h-[460px]"/>
+     <span class="absolute left-4 top-4 rounded-full bg-[#F5F8FA] px-3 py-1 text-sm font-semibold">${d.category}</span>
+     <div class="absolute right-4 top-4">${heartHTML(d.id, d.name, saved)}</div>
+   </div>
+
+      <div class="lg:col-span-2">
+      <h1 class="font-serif text-4xl font-bold md:text-5xl">${d.name}</h1>
+      <p class="mt-2 text-[#0c313bb2]">${d.tagline}</p>
+
+      <div class="mt-4 flex items-center gap-2 text-sm">
+      <span class="flex gap-[2px] text-xs text-[#FBBF3D]"> 
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+    </span> 
+    <b>${d.rating.toFixed(1)}</b>
+      <span class="text-[#0c313bb2]">(${d.reviews} reviews)</span>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium">
+      <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.days} Days</span>
+      <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.days - 1} Night</span>
+      <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.region} </span>
+      </div>
+
+      <div class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
+      <p class="text-sm text-[#0c313bb2]">From</p>
+      <p class="text-4xl font-bold" >$${d.price.toLocaleString()}</p>
+      <p class="text-sm text-[#0c313bb2]"> Per person , Double occupancy</p>
+     <a href="booking.html?destination=${encodeURIComponent(d.name)}" class="mt-4 block rounded-xl bg-[#153C46]
+     py-3 text-center font-semibold transition-colors text-white hover:bg-[#F86A4B]">Book this trip<a/>
+      </div>
+     
+      <ul class="mt-6 space-y-2 text-sm">
+      <li class="flex items-center gap-3"><i class="fa fa-check text-[#F86A4B]"></i>Handpicked stays</li>
+      <li class="flex items-center gap-3"><i class="fa fa-check text-[#F86A4B]"></i>Local expert guides</li>
+      <li class="flex items-center gap-3"><i class="fa fa-check text-[#F86A4B]"></i>24/7 concierge support</li>
+      
+      </ul>
+      </div>
+  </div>`;
+}
+
+renderDetails();
+
+const bookingForm = document.getElementById("booking-form");
+if (bookingForm) {
+  const wanted = new URLSearchParams(location.search).get("destination");
+  if(wanted) bookingForm.elements["destination"].value = wanted;
 }
