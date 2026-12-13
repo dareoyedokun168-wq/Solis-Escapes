@@ -10,11 +10,11 @@
   </head>
   <body class="m-0 w-full overflow-x-hidden p-0">
     <header
-      class="h-fit md:h-screen bg-[linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)) bg-[url('img/sea.jpeg')] bg-cover md:bg-center font-serif"
+      class="h-fit md:h-screen  bg-[url('img/sea.jpeg')] bg-cover md:bg-center font-serif"
     >
       <div
         id="navbar"
-        class="text-white   z-[90] flex justify-between w-full items-center p-5 fixed transition-all duration-300"
+        class="text-white z-[90] flex justify-between w-full items-center p-5 fixed transition-all duration-300"
       >
         <div class="font-medium pl-[15px] md:pl-[60px]">
           <h1 class="text-3xl uppercase">
@@ -63,16 +63,14 @@
         </nav>
 
         <div class="gap-4 items-center font-sans flex">
-          <div 
-          class="rounded-xl">
-             <button
-            id="header-book"
-            class="inset-x-0 absolute md:static hidden md:flex flex-col  md:flex-row top-[268px] bg-[#F86A4B] md:bg-[#0a0a50] shadow-sm rounded-xl px-[18px] py-[10px] md:py-[9px] font-bold text-sm border-[#ffffff4b] cursor-pointer"
-          >
-            Book Now
-          </button>
+          <div class="rounded-xl">
+            <button
+              id="header-book"
+              class="inset-x-0 absolute md:static hidden md:flex flex-col md:flex-row top-[268px] bg-[#F86A4B] md:bg-[#0a0a50] shadow-sm rounded-xl px-[18px] py-[10px] md:py-[9px] font-bold text-sm border-[#ffffff4b] cursor-pointer"
+            >
+              <a href="index.html#destinations">Book Now</a>
+            </button>
           </div>
-         
 
           <button id="openSidebar" class="outline-none relative cursor-pointer">
             <i
@@ -96,13 +94,11 @@
         </div>
       </div>
 
-    
-
       <div
         class="justify-center pb-[30px] flex-col flex px-[10px] md:px-[20px] pt-[140px] md:pt-[170px] items-center text-white space-y-4"
       >
         <p
-          class="rounded-full px-[6px] md:px-4 py-1 shadow-sm border backdrop-blur-xl font-medium md:font-bold text-xs md:text-sm"
+          class="fa-cod rounded-full px-[6px] md:px-4 py-1 shadow-sm border backdrop-blur-xl font-medium md:font-bold text-xs md:text-sm"
         >
           TAILOR-MADE JOURNEYS & COASTAL SANCTUARIES
         </p>
@@ -252,7 +248,7 @@
               data-filter="Mountain & Adventure"
               class="text-[#000000e0] bg-[#FAF6F0] rounded-2xl px-3 md:px-[25px] py-[5px] cursor-pointer hover:bg-[#155060] hover:text-white transition-colors font-semibold"
             >
-              Nature & Wildlife 
+              Nature & Wildlife
             </button>
 
             <button
@@ -263,7 +259,7 @@
             </button>
           </div>
 
-          <div class="py-[10px]  flex text-sm items-center gap-[3px]">
+          <div class="py-[10px] flex text-sm items-center gap-[3px]">
             <h1 class="font-semibold text-[#155060b4]">Max Budget:</h1>
 
             <p id="budget-value" class="text-[#155060] font-bold">$3000</p>
@@ -431,7 +427,6 @@
           >
             <img
               src="img/Tanzanian.avif"
-             
               class="rounded-3xl h-[250px] md:h-[330px] w-full md:w-[630px] object-cover transition-transform hover:scale-105 duration-700 ease-in-out"
             />
             <div
@@ -480,7 +475,6 @@
           <div class="shadow-md rounded-3xl">
             <img
               src="img/kyoto.jpeg"
-              
               class="rounded-t-3xl h-[230px] w-full object-cover"
             />
             <div class="space-y-2 p-[20px]">
@@ -512,7 +506,6 @@
           <div class="shadow-md rounded-3xl">
             <img
               src="img/italy.jpeg"
-              
               class="rounded-t-3xl h-[230px] w-full object-cover"
             />
             <div class="space-y-2 p-[20px]">
@@ -543,7 +536,6 @@
           <div class="shadow-md rounded-3xl">
             <img
               src="img/peru.jpeg"
-              
               class="rounded-t-3xl h-[230px] w-full object-cover"
             />
             <div class="space-y-2 p-[20px]">
@@ -750,9 +742,6 @@
         </div>
       </div>
     </div>
-
-
-    
 
     <script src="script.js"></script>
   </body>

@@ -4,27 +4,87 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Booking</title>
-    <link rel="stylesheet" href="icons/all.min.css">
+    <link rel="stylesheet" href="icons/all.min.css" />
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
-  <body>
-    <form id="booking-form">
-      <input
-        name="destination"
-        type="text"
-        placeholder="Destination"
-        required
-      />
+  <body class="bg-[#FAF6F0] text-[#155060]">
+    <main class="mx-auto max-w-xl p-[20px] md:p-[60px]">
+      
+      <a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B] "
+        >&larr; Back to destinations</a
+      >
 
-      <input name="startDate" type="date" required />
-      <input name="travelers" type="number" min="1" value="2" required />
-      <input name="name" type="text" placeholder="Full name" required />
-      <input name="email" type="email" placeholder="Email Address" required />
-      <button type="submit">Confirm Booking Request</button>
+      <h1 class="mt-4 font-serif text-4xl font-bold md:text-5xl">
+        Book your escape
+      </h1>
+      <p class="mt-2 text-[#0c313bb2]">
+        Tell us where and when. we'll confirm the details by email.
+      </p>
 
-      <p id="booking-message"></p>
-    </form>
+      <form
+        id="booking-form"
+        class="mt-8 space-y-4 rounded-3xl bg-white p-6 shadow-sm"
+      >
+        <label class="block text-sm font-semibold">
+          Destinations
+          <input
+            name="destination"
+            type="text"
+            required
+            placeholder="where to"
+            class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
+          />
+        </label>
+
+        <div class="grid grid-cols-2 gap-4">
+          <label class=" "
+            >Start date
+            <input
+              name="startDate"
+              type="date"
+              required
+              class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
+            />
+          </label>
+          <label class="block text-sm font-semibold">
+            Travelers
+            <input
+              name="travelers"
+              type="number"
+              min="1"
+              value="2"
+              required
+              class="mt-1 w-full rounded-xl border border-[0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
+            />
+          </label>
+        </div>
+
+        <label class="block text-sm font-semibold">
+          Full name
+          <input
+            name=" name"
+            type="text"
+            required
+            placeholder="your name"
+            class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
+          />
+        </label>
+
+         <label class="block text-sm font-semibold">
+          Email address
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="You@example.com"
+            class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3  font-normal outline-none focus:border-[#F86A4B]"
+          />
+        </label>
+        <button type="submit" class="w-full cursor-pointer rounded-xl  bg-[#153C46] py-3 font-semibold text-white transition-colors hover:bg-[#F86A4B]">Confirm booking request</button>
+        <p id="booking-message" role="status" class="text-center text-sm font-semibold"></p>
+      </form>
+    </main>
 
     <script src="script.js"></script>
   </body>

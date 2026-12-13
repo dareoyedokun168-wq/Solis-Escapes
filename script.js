@@ -526,8 +526,69 @@ function renderDetails() {
 
 renderDetails();
 
-const bookingForm = document.getElementById("booking-form");
-if (bookingForm) {
-  const wanted = new URLSearchParams(location.search).get("destination");
-  if(wanted) bookingForm.elements["destination"].value = wanted;
+function getTrips() {
+  try {
+    return JSON.parse(localStorage.getItem("trips")) || [];
+  } catch {
+    return [];
+  }
 }
+
+function setTrips(list) {
+  try {
+    localStorage.setItem("trips", JSON.stringify(list));
+  } catch {}
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, function (c) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[c];
+  });
+}
+
+function formatDate(value) {
+  const date = new Date(value + "T00:00:00");
+  return isNaN(date)
+    ? value
+    : date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+}
+
+function findDestination(name) {
+  return destinations.find(function (d) {
+    return d.name.toLowerCase() === String(name).trim().toLowerCase();
+  });
+}
+
+function travelersText(n) {
+  return Number(n) + "traveler" + (Number(n) === 1 ? "" : "s");
+}
+
+function tripsCardHtml(t) {
+  const d = findDestination(t.destinations);
+  return `
+  <div class="overflow-hidden rounded-3xl bg-white shadow-sm">
+    ${d ? `<img src="${d.img}" alt="${d.name}" class="h-44 w-full object-cover"/>` : ""} 
+    <div class="p-5">
+    <p class="text-sm font-semibold text-[#F86A4B]">Booking request</p>
+    <h1 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destinations)}</h1>
+    <p class="mt-1 text-sm text-[#0c313bb2]">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
+    <p class="mt-1 text-sm text-[#0c313bb2]">${escapeHTML(t.name)} . ${escapeHTML(t.email)}</p>
+    <button type="button" data-remove-trip data-id="${t.id}" class="mt-4 cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:text-white">
+    Cancel trips
+    </button>
+    </div>                     
+  </div>
+  `;
+}
+
+
