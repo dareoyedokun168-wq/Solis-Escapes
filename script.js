@@ -386,6 +386,15 @@ function renderSidebar() {
      <p class="font-serif text-xl font-semibold text-[#155060]">Nothing Saved yet</p>
      <p class="text-sm text-[#475569]">Tap the heart on any destination to keep it here.</p>
      </div>`;
+
+  const trips = getTrips();
+  confirmedTab.textContent = "Confirmed (" + trips.length + ")";
+  confirmedPanel.innerHTML = trips.length
+    ? trips.map(tripsSidebarHTML).join("")
+    : ` <div class="rounded-2xl bg-white p-8 text-center shadow-sm">
+       <p class="font-serif text-xl font-semibold text-[#155060]">No confirmed trips</p>
+       <p class="tet-sm text-[#475569]">Booked trips will show up here. </p>
+      </div>`;
 }
 
 if (savedTab && confirmedTab && savedPanel && confirmedPanel) {
@@ -591,4 +600,72 @@ function tripsCardHtml(t) {
   `;
 }
 
+function tripsSidebarHTML(t) {
+  return `
+   <div class="rounded-2xl bg-white p-4 shadow-sm">
+   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destinations)}<h1>
+   <p class="text-xs text-slate-500">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
+   </div>
+  `;
+}
 
+const tripLIst = document.getElementById("trip-list");
+const emptyTrips = document.getElementById("empty-trips");
+
+function renderTrips() {
+  if (!tripLIst) return;
+  const trips = getTrips();
+  tripLIst.innerHTML = trips.map(tripsCardHtml).join("");
+  if (emptyTrips) {
+    emptyTrips.style.display = trips.length === 0 ? "block" : "none";
+  }
+}
+
+renderTrips();
+
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-remove-trip]");
+  if (!btn) return;
+  setTrips(
+    getTrips().filter(function (t) {
+      return t.id !== btn.dataset.id;
+    }),
+  );
+  renderTrips();
+  renderSidebar();
+});
+
+const bookingForm = document.getElementById("booking-form");
+if (bookingForm) {
+  const wanted = new URLSearchParams(location.search).get("destinations");
+  if (wanted) bookingForm.elements["destinations"].value = wanted;
+
+  bookingForm.elements["startDate"].min = new Date(
+    Date.now() - new Date().getTimezoneOffset() * 60000,
+  )
+    .toISOString()
+    .slice(0, 10);
+
+  bookingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(bookingForm));
+
+    const trips = {
+      id: "trips-" + Date.now(),
+      destination: data.destination.trim(),
+      startDate: data.startDate,
+      travelers: Number(data.travelers),
+      name: data.name.trim(),
+      email: data.email.trim(),
+    };
+
+    setTrips([...getTrips(), trip]);
+    renderSidebar();
+
+    document.getElementById("booking-message").innerHTML =
+      "Booking request received for " +
+      escapeHTML(trip.destination) +
+      `. <a href="trips.html" class="underline" >View my trips</a>`;
+    bookingForm.reset();
+  });
+}
