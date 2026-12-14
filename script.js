@@ -583,13 +583,13 @@ function travelersText(n) {
 }
 
 function tripsCardHtml(t) {
-  const d = findDestination(t.destinations);
+  const d = findDestination(t.destination);
   return `
   <div class="overflow-hidden rounded-3xl bg-white shadow-sm">
     ${d ? `<img src="${d.img}" alt="${d.name}" class="h-44 w-full object-cover"/>` : ""} 
     <div class="p-5">
     <p class="text-sm font-semibold text-[#F86A4B]">Booking request</p>
-    <h1 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destinations)}</h1>
+    <h1 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destination)}</h1>
     <p class="mt-1 text-sm text-[#0c313bb2]">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
     <p class="mt-1 text-sm text-[#0c313bb2]">${escapeHTML(t.name)} . ${escapeHTML(t.email)}</p>
     <button type="button" data-remove-trip data-id="${t.id}" class="mt-4 cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:text-white">
@@ -603,7 +603,7 @@ function tripsCardHtml(t) {
 function tripsSidebarHTML(t) {
   return `
    <div class="rounded-2xl bg-white p-4 shadow-sm">
-   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destinations)}<h1>
+   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destination)}<h1>
    <p class="text-xs text-slate-500">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
    </div>
   `;
@@ -650,8 +650,8 @@ if (bookingForm) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(bookingForm));
 
-    const trips = {
-      id: "trips-" + Date.now(),
+    const trip = {
+      id: "trip-" + Date.now(),
       destination: data.destination.trim(),
       startDate: data.startDate,
       travelers: Number(data.travelers),
@@ -667,5 +667,7 @@ if (bookingForm) {
       escapeHTML(trip.destination) +
       `. <a href="trips.html" class="underline" >View my trips</a>`;
     bookingForm.reset();
+
+    alert(`Booked: ${escapeHTML(trip.destination)}`);
   });
 }
