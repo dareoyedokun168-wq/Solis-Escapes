@@ -1,18 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog</title>
-     <link rel="stylesheet" href="icons/all.min.css">
-     <script src="icons/all.min.js"></script>
-     <script src="tailwind.js"></script>
-</head>
-<body class="bg-[#FAF6F0] text-[#155060]">
-   <section class="relative h-[420px] overflow-hidden bg-[#153C46] md:h-[480px]">
-    <img src="img/kyoto.jpeg" alt="Kyoto" class="h-full w-full object-cover opacity-55 ">
-    <div class="absolute inset-0 bg-linear-to-t from-[#102E36]"></div>
-   </section>
-  <script src="script.js"></script>  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Journal | Solis Escapes</title>
+    <link rel="stylesheet" href="icons/all.min.css" />
+    <script src="icons/all.min.js"></script>
+    <script src="tailwind.js"></script>
+  </head>
+  <body class="bg-[#FAF6F0] text-[#155060]">
+    <section
+      class="relative h-[420px] overflow-hidden bg-[#153C46] md:h-[480px]"
+    >
+      <img
+        src="img/kyoto.jpeg"
+        alt="Kyoto"
+        class="h-full w-full object-cover opacity-55"
+      />
+      <div
+        class="absolute inset-0 bg-linear-to-t from-[#102e36] via-[#102e3638] to-transparent"
+      ></div>
+      <div
+        class="absolute inset-0 mx-auto flex flex-col px-5 md:px-[60px] text-white pb-10 justify-end"
+      >
+        <p
+          class="bg-[#F86A4B] w-fit rounded-full px-[14px] py-1 text-sm font-semibold"
+        >
+          Cover story • Culture
+        </p>
+        <h1 class="max-w-3xl font-serif text-3xl font-bold leading-tight py-3">
+          48 Hours in Kyoto: Quiet Temples, Moss Gardens & Tea Houses
+        </h1>
+        <p class="max-w-2xl text-sm text-[#ffffffbb] md:text-base">
+          Dawn walks along Higashiyama and unhurried Uji tea rituals reveal a
+          slower rythm of old Japan.
+        </p>
+        <a
+          href="destination-details.html?id=kyoto"
+          class="w-fit text-sm font-semibold text-[#F86A4B] pt-4 hover:underline"
+          >Explore Kyoto trips &rarr;</a
+        >
+      </div>
+    </section>
+    <script src="script.js"></script>
+
+    <main class="px-5 py-12 max-w-6xl md:px-[60px] mx-auto">
+      <div class="flex flex-wrap gap-2 border-b border-[#00000018] pb-6">
+        <button
+          type="button"
+          data-topic="All"
+          class="blog-filter-btn cursor-pointer rounded-full bg-[#153C46] text-white text-sm font-semibold py-[5px] px-4"
+        >
+          All stories
+        </button>
+
+        <button
+          type="button"
+          data-topic="Coastal"
+          class="blog-filter-btn cursor-pointer rounded-full text-[#155060] hover:bg-[#153C46] bg-white hover:text-white text-sm font-semibold py-[5px] px-4"
+        >
+          Coastal
+        </button>
+
+        <button
+          type="button"
+          data-topic="Expedition"
+          class="blog-filter-btn cursor-pointer rounded-full text-[#155060] hover:bg-[#153C46] bg-white hover:text-white text-sm font-semibold py-[5px] px-4"
+        >
+          Expedition
+        </button>
+
+        <button
+          type="button"
+          data-topic="Culture"
+          class="blog-filter-btn cursor-pointer rounded-full text-[#155060] hover:bg-[#153C46] bg-white hover:text-white text-sm font-semibold py-[5px] px-4"
+        >
+          Culture
+        </button>
+      </div>
+
+      <div class="space-y-10 lg:col-span-8">
+        <article data-topic="Coastal" class="journal-post
+         border-b border-[#00000016] py-10">
+          <p class="font-bold text-[#F86A4B] text-sm">Coastal slow travel • 4 min read</p>
+          <h1 class="font-serif text-2xl font-bold text-[#0F172A]">Sailing Amalafi Coast Between Lemon Groves</h1>
+          <img src="img/italy.jpeg" alt="Almafia Coast " class="h-64 w-full rounded-3xl object-cover mt-5"/>
+              <p class="leading-relaxed text-[#0c313bb2] py-5">
+                Chattering a wooden boat between Positano and Ravello lets 
+                you bypass cliffside traffic and slip into quiet coves where limestone
+                drops into clear water . Anchor off Nerano for lunch, then climb into the 
+                lemon terraces above Minori as the afternoon light warm the stone walls.
+              </p>
+        </article>
+      </div>
+    </main>
+  </body>
 </html>
