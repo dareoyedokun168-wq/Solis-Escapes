@@ -3,111 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Destinations</title>
+    <title>Deals | Solis Escapes</title>
     <link rel="stylesheet" href="icons/all.min.css" />
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
   <body>
-    <header class="border-b border-[#ffffff15]">
-      <div
-        id="navbar"
-        class="text-white bg-[#153C46] flex justify-between w-full items-center p-5"
-      >
-        <div class="font-medium pl-[15px] md:pl-[60px]">
-          <h1 class="text-3xl uppercase">
-            <a href="#">Solis</a>
-          </h1>
-
-          <h1 class="font-sans uppercase">
-            <a href="#"> Escapes</a>
-          </h1>
-        </div>
-
-        <nav>
-          <ul
-            id="nav-links"
-            class="hidden md:flex flex-col md:flex-row absolute md:static inset-x-0 top-full md:bg-transparent px-6 pt-5 pb-[50px] md:p-0 bg-[#163D47] gap-4 font-semibold font-sans"
-          >
-            <li>
-              <a
-                href="destination.html"
-                class="hover:text-[#ff00008e] transition-colors"
-                >Destinations</a
-              >
-            </li>
-            <li>
-              <a
-                href="trips.html"
-                class="hover:text-[#ff00008e] transition-colors"
-                >Trips</a
-              >
-            </li>
-            <li>
-              <a
-                href="deals.html"
-                class="hover:text-[#ff00008e] transition-colors"
-                >Deals</a
-              >
-            </li>
-            <li>
-              <a
-                href="blog.html"
-                class="hover:text-[#ff00008e] transition-colors"
-                >Blog</a
-              >
-            </li>
-          </ul>
-        </nav>
-
-        <div class="gap-4 items-center font-sans flex">
-          <div class="rounded-xl">
-            <button
-              id="header-book"
-              class="inset-x-0 absolute md:static hidden md:flex flex-col md:flex-row top-[268px] bg-[#F86A4B] md:bg-[#0a0a50] shadow-sm rounded-xl px-[18px] py-[10px] md:py-[9px] font-bold text-sm border-[#ffffff4b] cursor-pointer"
-            >
-              <a href="index.html#destinations">Book Now</a>
-            </button>
-          </div>
-
-          <button id="openSidebar" class="outline-none relative cursor-pointer">
-            <i
-              class="far fa-heart text-xl text-black bg-white rounded-full p-[10px]"
-            ></i>
-            <span
-              id="wishlist-count"
-              class="absolute -top-1 -right-2 bg-[#F86A4B] text-white text-xs rounded-full px-2 py-[2px] transition-transform duration-200"
-            >
-              0
-            </span>
-          </button>
-
-          <button
-            id="mobile-menu-btn"
-            aria-label="Toggle menu"
-            class="flex md:hidden outline-none bg-[#09323D] cursor-pointer rounded-xl text-xl"
-          >
-            <i class="fa fa-navicon p-[10px]"> </i>
-          </button>
-        </div>
-      </div>
-    </header>
+    <header class="border-b border-[#ffffff15] p-[40px] bg-[#153C46]"></header>
 
     <main>
-      <section class="bg-[#153C46] p-[40px] justify-between">
-        <div class=" flex items-center">
-
+      <section class="bg-[#153C46] p-[40px]">
+        <div class="flex items-center gap-2">
           <div class="text-white">
-            <p class="bg-[#F86A4B] w-fit rounded-3xl px-[10px] pt-[2px] text-sm font-semibold">48-Hour Private Member Flash event</p>
+            <p
+              class="bg-[#F86A4B] w-fit rounded-3xl px-[10px] pt-[2px] text-sm font-semibold"
+            >
+              48-Hour Private Member Flash event
+            </p>
 
-            <div class="py-[20px] ">
-              <h1 class="font-serif font-semibold text-5xl ">
-                Save up to $650 on Autumn & 
-                winter sanctuaries
+            <div class="py-[20px]">
+              <h1 class="font-serif font-semibold text-5xl">
+                Save up to $400 on Autumn & winter sanctuaries
               </h1>
-              <p class="text-[#ffffffc4] font-sans text-lg font-medium pt-4 ">
-                Apply our member voucher at checkout for instant suite upgrades,
-                private<br />
+              <p class="text-[#ffffffc4] font-sans text-lg font-medium py-4">
+                Apply our member voucher at checkout for instant suite
+                upgrades,private<br />
                 airport transfers, and complimentary spa rituals across select
                 flagship<br />
                 routes.
@@ -115,43 +35,66 @@
             </div>
           </div>
 
+          <div
+            class="bg-[#0E2A32] text-center p-[30px] rounded-3xl justify-between"
+          >
+            <h1 class="text-[#F86A4B] font-medium text-xl">
+              Offer window closes in
+            </h1>
 
-          <div class="bg-[#0E2A32] text-center p-[30px] rounded-3xl justify-center">
-            <h1 class="text-[#F86A4B] font-medium text-xl">Offer window closes in</h1>
-               <div class="flex gap-5 text-white items-center p-[20px]">
+            <div class="flex gap-5 text-white items-center p-[20px]">
+              <div class="p-[30px] bg-[#274047] rounded-2xl">
+                <h1 id="deal-days" class="font-semibold text-4xl font-serif">
+                  02
+                </h1>
+                <p class="text-sm font-medium text-[#ffffffad]">Days</p>
+              </div>
 
-                <div class="p-[30px] bg-[#274047] rounded-2xl">
-                    <h1 class="font-semibold text-4xl font-serif">02</h1>
-                    <p class="text-sm font-medium text-[#ffffffad]">Days</p>
-                </div>
+              <div class="p-[30px] bg-[#274047] rounded-2xl">
+                <h1 id="deal-hours" class="font-semibold text-4xl font-serif">
+                  48
+                </h1>
+                <p class="text-sm font-medium text-[#ffffffad]">Hours</p>
+              </div>
 
-                 <div class="p-[30px] bg-[#274047] rounded-2xl">
-                    <h1 class="font-semibold text-4xl font-serif">13</h1>
-                    <p class="text-sm font-medium text-[#ffffffad]">Hours</p>
-                </div>
+              <div class="p-[30px] bg-[#274047] rounded-2xl">
+                <h1 id="deal-mins" class="font-semibold text-4xl font-serif">
+                  00
+                </h1>
+                <p class="text-sm font-medium text-[#ffffffad]">Mins</p>
+              </div>
 
-                 <div class="p-[30px] bg-[#274047] rounded-2xl">
-                    <h1 class="font-semibold text-4xl font-serif">44</h1>
-                    <p class="text-sm font-medium text-[#ffffffad]">Mins</p>
-                </div>
+              <div class="p-[30px] bg-[#274047] rounded-2xl">
+                <h1
+                  id="deal-secs"
+                  class="font-semibold text-4xl font-serif text-[#F86A4B]"
+                >
+                  00
+                </h1>
+                <p class="text-sm font-medium text-[#ffffffad]">Secs</p>
+              </div>
+            </div>
 
-                 <div class="p-[30px] bg-[#274047] rounded-2xl">
-                    <h1 class="font-semibold text-4xl font-serif text-[#F86A4B]">54</h1>
-                    <p class="text-sm font-medium text-[#ffffffad]">secs</p>
-                </div>
-
-                 
-               </div>
-
-               
-                <p class="text-[#ffffff96] font">Flexible Data changes included on all reservations booked before timer <br>expiry.</p>
-               
+            <p class="text-[#ffffff96]">
+              Flexible Date changes included on all reservations booked before
+              timer <br />ends.
+            </p>
           </div>
-
         </div>
+        <button
+          type="button"
+          id="copy-promo-btn"
+          class="font-mono  p-[10px] rounded-2xl shadow-md bg-[#ffffff0c] hover:bg-[#ffffff1f] inline-flex border items-center text-[white] font-semibold gap-[5px] border-[#ffffff6b] uppercase tracking-wider transition-colors cursor-pointer"
+        >
+        Promo Code: 
+        <span class="font-mono font-bold bg-[#0000006c] text-[#F86A4B] rounded-lg px-[15px] py-[5px] cursor-text">SOLIS25</span>
+        <i id="copy-icon" class="fa fa-copy bg-[#ffffffc4] text-[#00000098] p-[5px] rounded-lg"></i>
+      </button>
+      </section>
 
-        <div class="border-[#ffffff71] border w-fit rounded-2xl p-[10px] bg-[#2D5059]">
-        <h1 class="text-white font-semibold  ">Promo Code:</h1>
+      <section class="mx-auto max-w-6xl  py-12 md:px-[60px]">
+        <div id="deal-list" class="space-y-10">
+         <p class="pt-8 text-sm text-[#0c313bb2] font-semibold">Prices are per person, double occupancy. Flexible date changes included  on reservations booked before the timer ends.</p>
         </div>
       </section>
     </main>
