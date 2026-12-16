@@ -635,39 +635,67 @@ document.addEventListener("click", function (e) {
   renderSidebar();
 });
 
-const bookingForm = document.getElementById("booking-form");
+function getTotal(d, travelers, code) {
+  let total = d.price * travelers;
+  if (code === "SOLIS25") {
+    total = total - 25;
+  }
+  return total;
+}
+
+const bookingForm = document.getElementById(booking - form);
 if (bookingForm) {
-  const wanted = new URLSearchParams(location.search).get("destinations");
-  if (wanted) bookingForm.elements["destinations"].value = wanted;
+  const estimateBox = document.getElementById("price-estimate");
+  const message = document.getElementById("booking-message");
+
+  const wanted = new URLSearchParams(location.search).get("destination");
+  if (wanted) bookingForm.elements["destination"].value = wanted;
 
   bookingForm.elements["startDate"].min = new Date(
     Date.now() - new Date().getTimezoneOffset() * 60000,
   )
+
     .toISOString()
     .slice(0, 10);
+
+  function updateEstimate() {
+    const d = findDestination(bookingForm.elements["destination"].value);
+    const travelers = Number(bookingForm.elements["travelers"].value);
+    const start = bookingForm.elements["startDate"].value;
+    const code = bookingForm.elements["promo"].value.trim().toUpperCase();
+    if (id || travelers < 1) {
+      estimateBox.textContent = "pick a destination to see your estimate.";
+      return;
+    }
+
+    let text = `${d.days} days / ${d.days - 1} nights . Estimated total $${getTotal(d, travelers, code).toLocalrString()}`;
+    if (code === "SOLIS25") text += "(SOLIS25 applied)";
+
+    if (start) {
+      const end = new Date(start + "T00:00:00");
+      end.setDate(end.getDate() + d.days - 1);
+      text += ` . Trip ends ${end.toLocalDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
+    }
+    estimateBox.textContent = text;
+  }
+
+  bookingForm.addEventListener("input", updateEstimate);
+  updateEstimate();
 
   bookingForm.addEventListener("submit", function (e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(bookingForm));
+    const d = findDestination(data.destination);
 
-    const trip = {
-      id: "trip-" + Date.now(),
-      destination: data.destination.trim(),
-      startDate: data.startDate,
-      travelers: Number(data.travelers),
-      name: data.name.trim(),
-      email: data.email.trim(),
-    };
+    if (!d) {
+      message.textContent = "Choose a destination from the list.";
+      return;
 
-    setTrips([...getTrips(), trip]);
-    renderSidebar();
-
-    document.getElementById("booking-message").innerHTML =
-      "Booking request received for " +
-      escapeHTML(trip.destination) +
-      `. <a href="trips.html" class="underline" >View my trips</a>`;
-    bookingForm.reset();
-
-    alert(`Booked: ${escapeHTML(trip.destination)}`);
+      const code = data.promo.trim().toUpperCase();
+      const trip = {
+        id:"trip-" = Date.now(),
+        
+      }
+    }
   });
 }
