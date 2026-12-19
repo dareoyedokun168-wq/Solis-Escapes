@@ -1,3 +1,6 @@
+const PROMO_CODE = "S0LIS25";
+const PROMO_DISCOUNT = 25;
+
 const destinations = [
   {
     id: "santorini",
@@ -70,6 +73,40 @@ const destinations = [
     region: "Asia",
     img: "img/indonesia.jpeg",
     tagline: "Ubud Jungle Infinity Pools & Uluwatu Ocean Cliffs",
+  },
+];
+
+const deals = [
+  {
+    id: "santorini",
+    label: "SAVE $350 • EARLY SPRING",
+    labelColor: " bg-[#F86A4B]",
+    was: 1849,
+    perk: "includes private sunset catamaran cruise",
+  },
+
+  {
+    id: "zanzibar",
+    label: "FREE SPA & TRANSFERS",
+    labelColor: "bg-[#1E6072]",
+    was: 1950,
+    perk: "Beachfront villa & Stone Town tour",
+  },
+
+  {
+    id: "kyoto",
+    label: "SAVE $400 • AUTUMN LEAVES",
+    labelColor: "bg-[#F86A4B]",
+    was: 2290,
+    perk: "Private tea ceremony & ryokan kaiseki dinner",
+  },
+
+  {
+    id: "bali",
+    label: "SAVE $300 • WINTER SUN",
+    labelColor: "bg-[#1E6072]",
+    was: 1799,
+    perk: "Suite upgrade & private airport transfers",
   },
 ];
 
@@ -152,7 +189,7 @@ function cardHTML(d) {
           </div>
 
           <div class="font-semibold text-[white] text-2xl">
-            <h1>$${d.price.toLocaleString()}</h1>
+            <h1>$${d.price.toLocalDateString()}</h1>
           </div>
         </div>
       </div>
@@ -393,7 +430,7 @@ function renderSidebar() {
     ? trips.map(tripsSidebarHTML).join("")
     : ` <div class="rounded-2xl bg-white p-8 text-center shadow-sm">
        <p class="font-serif text-xl font-semibold text-[#155060]">No confirmed trips</p>
-       <p class="tet-sm text-[#475569]">Booked trips will show up here. </p>
+       <p class="text-sm text-[#475569]">Booked trips will show up here. </p>
       </div>`;
 }
 
@@ -470,7 +507,7 @@ function renderDetails() {
     return x.id === id;
   });
 
-  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations></a>`;
+  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations</a>`;
 
   if (!d) {
     detailsRoot.innerHTML = `${back} 
@@ -511,7 +548,7 @@ function renderDetails() {
 
       <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium">
       <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.days} Days</span>
-      <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.days - 1} Night</span>
+      <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.days - 1} Nights</span>
       <span class="rounded-full bg-white px-3 py-1 shadow-sm">${d.region} </span>
       </div>
 
@@ -520,7 +557,7 @@ function renderDetails() {
       <p class="text-4xl font-bold" >$${d.price.toLocaleString()}</p>
       <p class="text-sm text-[#0c313bb2]"> Per person , Double occupancy</p>
      <a href="booking.html?destination=${encodeURIComponent(d.name)}" class="mt-4 block rounded-xl bg-[#153C46]
-     py-3 text-center font-semibold transition-colors text-white hover:bg-[#F86A4B]">Book this trip<a/>
+     py-3 text-center font-semibold transition-colors text-white hover:bg-[#F86A4B]">Book this trip</a>
       </div>
      
       <ul class="mt-6 space-y-2 text-sm">
@@ -573,17 +610,32 @@ function formatDate(value) {
 }
 
 function findDestination(name) {
-  return destinations.find(function (d) {
-    return d.name.toLowerCase() === String(name).trim().toLowerCase();
+  const query = string(name).trim().toLowerCase();
+  if (!query) return undefined;
+
+  const exact = destinations.find(function (d) {
+    return d.name.toLowerCase() === query;
   });
+  if (exact) return exact;
+
+  if (query.length < 3) return undefined;
+  const partial = destinations.filter(function (d) {
+    return d.name.toLowerCase().includes(query);
+  });
+  return partial.length === 1 ? partial[0] : undefined;
 }
 
 function travelersText(n) {
-  return Number(n) + "traveler" + (Number(n) === 1 ? "" : "s");
+  return Number(n) + " traveler " + (Number(n) === 1 ? "" : "s");
 }
 
 function tripsCardHtml(t) {
   const d = findDestination(t.destination);
+  const totalLine =
+    t.total != null
+      ? `<p>Estimated total $${(Number(t.total), toLocaleString())}${t.promo ? " (" + escapeHTML(t.promo) + " applied)" : ""}</p>`
+      : "";
+
   return `
   <div class="overflow-hidden rounded-3xl bg-white shadow-sm">
     ${d ? `<img src="${d.img}" alt="${d.name}" class="h-44 w-full object-cover"/>` : ""} 
@@ -592,7 +644,8 @@ function tripsCardHtml(t) {
     <h1 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destination)}</h1>
     <p class="mt-1 text-sm text-[#0c313bb2]">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
     <p class="mt-1 text-sm text-[#0c313bb2]">${escapeHTML(t.name)} . ${escapeHTML(t.email)}</p>
-    <button type="button" data-remove-trip data-id="${t.id}" class="mt-4 cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:text-white">
+    ${totalLine}
+    <button type="button" data-remove-trip data-id="${t.id}" class="mt-4 cursor-pointer rounded-xl bg-[#FAF6F0] hover:bg-[#F86A4B] px-4 py-2 text-sm font-semibold transition-colors hover:text-white">
     Cancel trips
     </button>
     </div>                     
@@ -603,7 +656,7 @@ function tripsCardHtml(t) {
 function tripsSidebarHTML(t) {
   return `
    <div class="rounded-2xl bg-white p-4 shadow-sm">
-   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destination)}<h1>
+   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destination)}</h1>
    <p class="text-xs text-slate-500">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
    </div>
   `;
@@ -637,65 +690,9 @@ document.addEventListener("click", function (e) {
 
 function getTotal(d, travelers, code) {
   let total = d.price * travelers;
-  if (code === "SOLIS25") {
-    total = total - 25;
+  if (code === PROMO_CODE) {
+    total = Math.max(0, total - PROMO_DISCOUNT);
   }
   return total;
 }
 
-const bookingForm = document.getElementById(booking - form);
-if (bookingForm) {
-  const estimateBox = document.getElementById("price-estimate");
-  const message = document.getElementById("booking-message");
-
-  const wanted = new URLSearchParams(location.search).get("destination");
-  if (wanted) bookingForm.elements["destination"].value = wanted;
-
-  bookingForm.elements["startDate"].min = new Date(
-    Date.now() - new Date().getTimezoneOffset() * 60000,
-  )
-
-    .toISOString()
-    .slice(0, 10);
-
-  function updateEstimate() {
-    const d = findDestination(bookingForm.elements["destination"].value);
-    const travelers = Number(bookingForm.elements["travelers"].value);
-    const start = bookingForm.elements["startDate"].value;
-    const code = bookingForm.elements["promo"].value.trim().toUpperCase();
-    if (id || travelers < 1) {
-      estimateBox.textContent = "pick a destination to see your estimate.";
-      return;
-    }
-
-    let text = `${d.days} days / ${d.days - 1} nights . Estimated total $${getTotal(d, travelers, code).toLocalrString()}`;
-    if (code === "SOLIS25") text += "(SOLIS25 applied)";
-
-    if (start) {
-      const end = new Date(start + "T00:00:00");
-      end.setDate(end.getDate() + d.days - 1);
-      text += ` . Trip ends ${end.toLocalDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
-    }
-    estimateBox.textContent = text;
-  }
-
-  bookingForm.addEventListener("input", updateEstimate);
-  updateEstimate();
-
-  bookingForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(bookingForm));
-    const d = findDestination(data.destination);
-
-    if (!d) {
-      message.textContent = "Choose a destination from the list.";
-      return;
-
-      const code = data.promo.trim().toUpperCase();
-      const trip = {
-        id:"trip-" = Date.now(),
-        
-      }
-    }
-  });
-}
