@@ -1,4 +1,4 @@
-const PROMO_CODE = "S0LIS25";
+const PROMO_CODE = "SOLIS25";
 const PROMO_DISCOUNT = 25;
 
 const destinations = [
@@ -189,7 +189,7 @@ function cardHTML(d) {
           </div>
 
           <div class="font-semibold text-[white] text-2xl">
-            <h1>$${d.price.toLocalDateString()}</h1>
+            <h1>$${d.price.toLocaleString()}</h1>
           </div>
         </div>
       </div>
@@ -610,7 +610,7 @@ function formatDate(value) {
 }
 
 function findDestination(name) {
-  const query = string(name).trim().toLowerCase();
+  const query = String(name).trim().toLowerCase();
   if (!query) return undefined;
 
   const exact = destinations.find(function (d) {
@@ -626,14 +626,14 @@ function findDestination(name) {
 }
 
 function travelersText(n) {
-  return Number(n) + " traveler " + (Number(n) === 1 ? "" : "s");
+  return Number(n) + " traveler" + (Number(n) === 1 ? "" : "s");
 }
 
 function tripsCardHtml(t) {
   const d = findDestination(t.destination);
   const totalLine =
     t.total != null
-      ? `<p>Estimated total $${(Number(t.total), toLocaleString())}${t.promo ? " (" + escapeHTML(t.promo) + " applied)" : ""}</p>`
+      ? `<p>Estimated total $${Number(t.total).toLocaleString()}${t.promo ? " (" + escapeHTML(t.promo) + " applied)" : ""}</p>`
       : "";
 
   return `
@@ -696,3 +696,103 @@ function getTotal(d, travelers, code) {
   return total;
 }
 
+const bookingForm = document.getElementById("booking-form");
+if (bookingForm) {
+  const estimateBox = document.getElementById("price-estimate");
+  const message = document.getElementById("booking-message");
+  const destinationOptions = document.getElementById("destination-options");
+
+  if (destinationOptions) {
+    destinationOptions.innerHTML = destinations
+      .map(function (d) {
+        return `<option value="${escapeHTML(d.name)}"></option>`;
+      })
+      .join("");
+  }
+
+  const wanted = new URLSearchParams(location.search).get("destination");
+  if (wanted) bookingForm.elements["destination"].value = wanted;
+
+  bookingForm.elements["startDate"].min = new Date(
+    Date.now() - new Date().getTimezoneOffset() * 60000,
+  )
+    .toISOString()
+    .slice(0, 10);
+
+  function showMessage(text, ok) {
+    message.textContent = text;
+    message.className =
+      "text-center text-sm font-semibold " +
+      (ok ? "text-emerald-600" : "text-[#F86A4B]");
+  }
+
+  function updateEstimate() {
+    const d = findDestination(bookingForm.elements["destination"].value);
+    const travelers = Number(bookingForm.elements["travelers"].value);
+    const start = bookingForm.elements["startDate"].value;
+    const code = bookingForm.elements["promo"].value.trim().toUpperCase();
+
+    if (!d || !(travelers >= 1)) {
+      estimateBox.textContent = "Pick a destination to see your estimate.";
+      return;
+    }
+
+    let text = `${d.days} days / ${d.days - 1} nights . Estimated total $${getTotal(d, travelers, code).toLocaleString()}`;
+    if (code === PROMO_CODE) text += ` (${PROMO_CODE} applied)`;
+    else if (code) text += " (promo code not recognized)";
+
+    if (start) {
+      const end = new Date(start + "T00:00:00");
+      end.setDate(end.getDate() + d.days - 1);
+      text += `. Trip ends ${end.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`;
+    }
+    estimateBox.textContent = text;
+  }
+
+  bookingForm.addEventListener("input", updateEstimate);
+  updateEstimate();
+
+  bookingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(bookingForm));
+    const d = findDestination(data.destination);
+
+    if (!d) {
+      showMessage("Choose a destination from the list.", false);
+      return;
+    }
+
+    const travelers = Number(data.travelers);
+    const code = data.promo.trim().toUpperCase();
+
+    const trip = {
+      id: "trips-" + Date.now(),
+      destination: d.name,
+      startDate: data.startdate,
+      travelers: travelers,
+      name: data.name.trim(),
+      email: data.email.trim(),
+      promo: code === PROMO_CODE ? code : "",
+      total: getTotal(d, travelers, code),
+    };
+
+    setTrips([...getTrips(), trip]);
+
+    const saved = getTrips().some(function (t) {
+      return t.id === trip.id;
+    });
+    if (!saved) {
+      showMessage(
+        "we couldn't save your booking in this browser. Please allow site storage and try again.",
+        false,
+      );
+      return;
+    }
+
+    showMessage("Booking request sent! Taking you to your trips...", true);
+    bookingForm.querySelector('button[type="submit"]').disabled = true;
+    setInterval(function () {
+      location.href = "trips.html";
+    }, 1200);
+  });
+}
