@@ -507,7 +507,7 @@ function renderDetails() {
     return x.id === id;
   });
 
-  const back = `<a href="index.html#destinations" class="text-sm font-semibold transition-colors hover:text-[#F86A4B]">&larr; Back to destinations</a>`;
+  const back = `<a href="index.html#destinations" class="text-sm  p-[20px] font-semibold transition-colors hover:text-[#F86A4B] ">&larr; Back to destinations</a>`;
 
   if (!d) {
     detailsRoot.innerHTML = `${back} 
@@ -525,7 +525,7 @@ function renderDetails() {
   ${back} 
   <div class="grid gap-8 lg:grid-cols-5">
    <div class="relative overflow-hidden rounded-3xl shadow-sm lg:col-span-3">
-   <img src="${d.img}" alt="${d.name}" class="h-[320px] w-full object-cover md:h-[460px]"/>
+   <img src="${d.img}" alt="${d.name}" class="h-[320px] w-full object-cover md:h-[540px]"/>
      <span class="absolute left-4 top-4 rounded-full bg-[#F5F8FA] px-3 py-1 text-sm font-semibold">${d.category}</span>
      <div class="absolute right-4 top-4">${heartHTML(d.id, d.name, saved)}</div>
    </div>
