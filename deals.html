@@ -9,110 +9,117 @@
     <script src="tailwind.js"></script>
   </head>
   <body>
-    <header class="border-b border-[#ffffff15] p-[40px] bg-[#153C46]"></header>
+    <header id="site-header"></header>
 
     <main>
-      <section class="bg-[#153C46]  p-[20px] md:p-[40px]">
+      <section class="bg-[#153C46] p-[20px] md:p-[40px]">
         <div class="mx-auto max-w-7xl">
-  <div class="flex  flex-col lg:items-center gap-2">
-          <div class="text-white">
-            <p
-              class="bg-[#F86A4B] w-fit rounded-3xl px-[10px] md:pt-[2px] text-sm md:font-semibold"
-            >
-              48-Hour Private Member Flash event
-            </p>
+          <div class="flex flex-col lg:items-center gap-2">
+            <div class="text-white">
+              <p
+                class="bg-[#F86A4B] w-fit rounded-3xl px-[10px] md:pt-[2px] text-sm md:font-semibold"
+              >
+                48-Hour Private Member Flash event
+              </p>
 
-            <div class="py-[20px]">
-              <h1 class="font-serif  md:font-semibold text-4xl md:text-5xl">
-                Save up to $400 on Autumn & winter sanctuaries
+              <div class="py-[20px]">
+                <h1 class="font-serif md:font-semibold text-4xl md:text-5xl">
+                  Save up to $400 on Autumn & winter sanctuaries
+                </h1>
+                <p
+                  class="text-[#ffffffc4] font-sans md:text-lg font-medium py-4"
+                >
+                  Apply our member voucher at checkout for instant suite
+                  upgrades,private<br />
+                  airport transfers, and complimentary spa rituals across select
+                  flagship<br />
+                  routes.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-[#0E2A32] text-center p-[20px] md:p-[30px] rounded-3xl justify-between"
+            >
+              <h1 class="text-[#F86A4B] font-medium text-xl">
+                Offer window closes in
               </h1>
-              <p class="text-[#ffffffc4] font-sans md:text-lg font-medium py-4">
-                Apply our member voucher at checkout for instant suite
-                upgrades,private<br />
-                airport transfers, and complimentary spa rituals across select
-                flagship<br />
-                routes.
+
+              <div
+                class="flex gap-2 md:gap-5 justify-center text-white items-center py-[20px]"
+              >
+                <div class="p-[20px] md:p-[30px] bg-[#274047] rounded-2xl">
+                  <h1
+                    id="deal-days"
+                    class="font-semibold text-3xl md:text-4xl font-serif"
+                  >
+                    02
+                  </h1>
+                  <p class="text-sm font-medium text-[#ffffffad]">Days</p>
+                </div>
+
+                <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
+                  <h1
+                    id="deal-hours"
+                    class="font-semibold text-3xl md:text-4xl font-serif"
+                  >
+                    48
+                  </h1>
+                  <p class="text-sm font-medium text-[#ffffffad]">Hours</p>
+                </div>
+
+                <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
+                  <h1
+                    id="deal-mins"
+                    class="font-semibold text-3xl md:text-4xl font-serif"
+                  >
+                    00
+                  </h1>
+                  <p class="text-sm font-medium text-[#ffffffad]">Mins</p>
+                </div>
+
+                <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
+                  <h1
+                    id="deal-secs"
+                    class="font-semibold text-3xl md:text-4xl font-serif text-[#F86A4B]"
+                  >
+                    00
+                  </h1>
+                  <p class="text-sm font-medium text-[#ffffffad]">Secs</p>
+                </div>
+              </div>
+
+              <p class="text-[#ffffff96]">
+                Flexible Date changes included on all reservations booked before
+                timer <br />ends.
               </p>
             </div>
           </div>
-
-          <div
-            class="bg-[#0E2A32] text-center p-[20px] md:p-[30px] rounded-3xl justify-between"
+          <button
+            type="button"
+            id="copy-promo-btn"
+            aria-label="Copy promo code SOLIS25"
+            class="mt-6 font-mono p-[10px] rounded-2xl shadow-md bg-[#ffffff0c] hover:bg-[#ffffff1f] inline-flex border items-center text-[white] font-semibold gap-[5px] border-[#ffffff6b] uppercase tracking-wider transition-colors cursor-pointer"
           >
-            <h1 class="text-[#F86A4B] font-medium text-xl">
-              Offer window closes in
-            </h1>
-
-            <div class="flex gap-2 md:gap-5 justify-center text-white items-center py-[20px]">
-              <div class="p-[20px] md:p-[30px] bg-[#274047] rounded-2xl">
-                <h1 id="deal-days" class="font-semibold text-3xl md:text-4xl font-serif">
-                  02
-                </h1>
-                <p class="text-sm font-medium text-[#ffffffad]">Days</p>
-              </div>
-
-              <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
-                <h1 id="deal-hours" class="font-semibold text-3xl md:text-4xl font-serif">
-                  48
-                </h1>
-                <p class="text-sm font-medium text-[#ffffffad]">Hours</p>
-              </div>
-
-              <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
-                <h1 id="deal-mins" class="font-semibold text-3xl md:text-4xl font-serif">
-                  00
-                </h1>
-                <p class="text-sm font-medium text-[#ffffffad]">Mins</p>
-              </div>
-
-              <div class="p-[14px] md:p-[30px] bg-[#274047] rounded-2xl">
-                <h1
-                  id="deal-secs"
-                  class="font-semibold text-3xl md:text-4xl font-serif text-[#F86A4B]"
-                >
-                  00
-                </h1>
-                <p class="text-sm font-medium text-[#ffffffad]">Secs</p>
-              </div>
-            </div>
-
-            <p class="text-[#ffffff96]">
-              Flexible Date changes included on all reservations booked before
-              timer <br />ends.
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          id="copy-promo-btn"
-          aria-label="Copy promo code SOLIS25"
-          class="mt-6 font-mono p-[10px] rounded-2xl shadow-md bg-[#ffffff0c] hover:bg-[#ffffff1f] inline-flex border items-center text-[white] font-semibold gap-[5px] border-[#ffffff6b] uppercase tracking-wider transition-colors cursor-pointer"
-        >
-          Promo Code:
-          <span
-            class="font-mono font-bold bg-[#0000006c] text-[#F86A4B] rounded-lg px-[15px] py-[5px] cursor-text"
-            >SOLIS25</span
-          >
-          <i
-            id="copy-icon"
-            class="fa fa-copy bg-[#ffffffc4] text-[#00000098] p-[5px] rounded-lg"
-          ></i>
-        </button>
-         
+            Promo Code:
+            <span
+              class="font-mono font-bold bg-[#0000006c] text-[#F86A4B] rounded-lg px-[15px] py-[5px] cursor-text"
+              >SOLIS25</span
+            >
+            <i
+              id="copy-icon"
+              class="fa fa-copy bg-[#ffffffc4] text-[#00000098] p-[5px] rounded-lg"
+            ></i>
+          </button>
         </div>
 
-      <div id="deal-list" class="space-y-10 " >
+        <div id="deal-list" class="space-y-10">
           <p class="pt-8 text-sm text-[#0c313bb2] font-semibold">
             Prices are per person, double occupancy. Flexible date changes
             included on reservations booked before the timer ends.
           </p>
         </div>
-
       </section>
-
-      
-       
-      
     </main>
 
     <footer id="site-footer"></footer>
