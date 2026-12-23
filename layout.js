@@ -74,7 +74,7 @@
       const open = menu.classList.toogle("flex");
       menu.classList.toggle("hidden", !open);
       menuBtn.setAttribute("aria-expanded", String(open));
-    });
+    })();
   }
 
   const footer = document.getElementById("site-footer");

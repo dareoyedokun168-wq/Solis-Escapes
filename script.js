@@ -646,7 +646,7 @@ function tripsCardHtml(t) {
     <p class="mt-1 text-sm text-[#0c313bb2]">${escapeHTML(t.name)} . ${escapeHTML(t.email)}</p>
     ${totalLine}
     <button type="button" data-remove-trip data-id="${t.id}" class="mt-4 cursor-pointer rounded-xl bg-[#FAF6F0] hover:bg-[#F86A4B] px-4 py-2 text-sm font-semibold transition-colors hover:text-white">
-    Cancel trips
+    Cancel trip
     </button>
     </div>                     
   </div>
@@ -768,7 +768,7 @@ if (bookingForm) {
     const trip = {
       id: "trips-" + Date.now(),
       destination: d.name,
-      startDate: data.startdate,
+      startDate: data.startDate,
       travelers: travelers,
       name: data.name.trim(),
       email: data.email.trim(),
@@ -791,7 +791,7 @@ if (bookingForm) {
 
     showMessage("Booking request sent! Taking you to your trips...", true);
     bookingForm.querySelector('button[type="submit"]').disabled = true;
-    setInterval(function () {
+    setTimeout(function () {
       location.href = "trips.html";
     }, 1200);
   });
@@ -805,10 +805,10 @@ function dealCardHTML(deal) {
   const saving = deal.was - d.price;
 
   return `
-  <article class="grid overflow-hidden rounded-3xl bg-white border-sm transition-shadow duration-300 hover:shadow-2xl md:grid-cols-5">
+  <article class="grid overflow-hidden rounded-3xl border border-[#00000013] bg-white transition-shadow duration-300 hover:shadow-2xl md:grid-cols-5">
   
   <div class="relative md:col-span-2">
-    <img src="${d.img}" alt="${d.name}" class="h-[240px] w-full object-cover md:h-full "/>
+    <img src="${d.img}" alt="${d.name}" class="h-[240px] w-full object-center md:h-[330px] "/>
     <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-sm font-semibold text-white shadow-md ${deal.labelColor}">${deal.label}</span>
   </div>
 
@@ -816,7 +816,7 @@ function dealCardHTML(deal) {
   <div class="flex flex-col justify-between gap-6 p-6 md:col-span-3">
     <div>
    <p class="text-sm font-semibold text-[#F86A4B]">${d.days} Days . ${d.region}</p>
-   <h1 class="mt-1 font-serif text-2xl font-bold md:text-3xl">${d.name}</h1>
+   <h2 class="mt-1 font-serif text-2xl font-bold md:text-3xl">${d.name}</h2>
    <p class="mt-2 text-[#0c313bb2]">${d.tagline}</p>
    <p class="mt-3 flex items-center gap-2 text-sm font-semibold">
    <i class="fa fa-check text-[#F86A4B]"></i>${deal.perk}
@@ -826,12 +826,14 @@ function dealCardHTML(deal) {
    <div class="flex flex-wrap items-end justify-between gap-4">
    <div>
    <p class="text-sm text-[#0c313bb2]">Was <span class="line-through">$${deal.was.toLocaleString()}</span> </p>
-   <p class="text-3xl font-bold">$${(d, price.toLocaleString())}</p>
-   <p  class="text-sm font-semibold text-[#F86A4B]>you save $${saving.toLocaleString()}</p>
+   <p class="text-3xl font-bold">$${d.price.toLocaleString()}</p>
+   <p  class="text-sm font-semibold text-[#F86A4B]"> you save $${saving.toLocaleString()}</p>
    </div>
      <div class="flex gap-3">
-     <button type="button" data-view-details data-id="${d.id}" class="cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#153C46] hover:text-white">View details</button>
-     <a href="booking.html?destination=${encodeURIComponent(d.name)} class="rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#F86A4B]"></a>
+     <button type="button" data-view-details
+      data-id="${d.id}" 
+      class="cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#153C46] hover:text-white">View details</button>
+     <a href="booking.html?destination = ${encodeURIComponent(d.name)}" class="rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#F86A4B]">Book this deal</a>
      </div>
     </div>
    </div>
