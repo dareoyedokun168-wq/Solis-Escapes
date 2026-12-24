@@ -4,29 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Trips | Solis Escapes</title>
-   <link rel="stylesheet" href="icons/all.min.css">
-   <script src="icons/all.min.js"></script>
+    <link rel="stylesheet" href="icons/all.min.css" />
+    <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
-  <header id="site-header"></header>
-  <body>
-   <section class="p-[20px] md:p-[60px] mx">
-    <div>
-      <h1 class="">
-         <a href="index.html" class="text-sm hover:text-[#F86A4B] font-semibold transition-colors"> &larr; back to destinations</a>
-      </h1>
-      <h1 class="font-serif text-4xl font-bold md:text-5xl p-[20px]">My trips</h1>
-    </div>
-    <div id="trip-list" class="mt-8b grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+ 
+  <body class="bg-[#FAF6F0] text-[#155060]">
+     <header id="site-header"></header>
+    <section class="max-w-7xl p-[20px] md:p-[60px] mx-auto">
+      <div>
+        <h1 class="">
+          <a
+            href="index.html"
+            class="text-sm hover:text-[#F86A4B] font-semibold transition-colors"
+          >
+            &larr; back to destinations</a
+          >
+        </h1>
+        <h1 class="font-serif text-4xl font-bold md:text-5xl p-[20px]">
+          My trips
+        </h1>
+      </div>
+      <div
+        id="trip-list"
+        class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"
+      ></div>
 
-    <div id="empty-trips" class="mt-8 rounded-3xl bg-white p-10 text-center shadow-md">
-      <p class="pb-1 font-serif text-2xl font-bold">No trips yet</p>
-      <p class="pb-[20px] text-sm text-[#0c313bb2]">Book a destination and it will show up here.</p>
-      <a href="index.html#destinations" class="inline-block rounded-xl bg-[#153C46] font-semibold py-[10px] px-[26px] text-sm text-white transition-colors hover:bg-[#F86A4B]">Explore destinations</a>
-    </div>
-   </section>
+      <div
+        id="empty-trips"
+        class="mt-8 rounded-3xl bg-white p-10 text-center shadow-md"
+      >
+        <p class="pb-1 font-serif text-2xl font-bold">No trips yet</p>
+        <p class="pb-[20px] text-sm text-[#0c313bb2]">
+          Book a destination and it will show up here.
+        </p>
+        <a
+          href="index.html#destinations"
+          class="inline-block rounded-xl bg-[#153C46] font-semibold py-[10px] px-[26px] text-sm text-white transition-colors hover:bg-[#F86A4B]"
+          >Explore destinations</a
+        >
+      </div>
+    </section>
     <footer id="site-footer"></footer>
-     <script src="layout.js"></script>
+    <script src="layout.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

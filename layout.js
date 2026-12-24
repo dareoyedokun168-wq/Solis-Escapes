@@ -71,10 +71,10 @@
     const menuBtn = document.getElementById("site-menu-btn");
 
     menuBtn.addEventListener("click", function () {
-      const open = menu.classList.toogle("flex");
+      const open = menu.classList.toggle("flex");
       menu.classList.toggle("hidden", !open);
       menuBtn.setAttribute("aria-expanded", String(open));
-    })();
+    });
   }
 
   const footer = document.getElementById("site-footer");
