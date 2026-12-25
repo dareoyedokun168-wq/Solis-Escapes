@@ -833,7 +833,7 @@ function dealCardHTML(deal) {
      <button type="button" data-view-details
       data-id="${d.id}" 
       class="cursor-pointer rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#153C46] hover:text-white">View details</button>
-     <a href="booking.html?destination = ${encodeURIComponent(d.name)}" class="rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#F86A4B]">Book this deal</a>
+     <a href="booking.html?destination=${encodeURIComponent(d.name)}" class="rounded-xl bg-[#FAF6F0] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#F86A4B]">Book this deal</a>
      </div>
     </div>
    </div>
@@ -842,4 +842,140 @@ function dealCardHTML(deal) {
 const dealList = document.getElementById("deal-list");
 if (dealList) {
   dealList.innerHTML = deals.map(dealCardHTML).join("");
+}
+
+const dealDays = document.getElementById("deal-days");
+const dealHours = document.getElementById("deal-hours");
+const dealMins = document.getElementById("deal-mins");
+const dealSecs = document.getElementById("deal-secs");
+
+if (dealDays && dealHours && dealMins && dealSecs) {
+  const DEAL_WINDOW_MS = 48 * 60 * 60 * 1000;
+
+  function getDealEnd() {
+    let end = 0;
+    try {
+      end = Number(localStorage.getItem("dealEnd")) || 0;
+    } catch {}
+    if (end <= Date.now()) {
+      end = Date.now() + DEAL_WINDOW_MS;
+      try {
+        localStorage.setItem("dealEnd", String(end));
+      } catch {}
+    }
+    return end;
+  }
+  let dealEnd = getDealEnd();
+
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function tickCountdown() {
+    let left = dealEnd - Date.now();
+    if (left <= 0) {
+      dealEnd = getDealEnd();
+      left = dealEnd - Date.now();
+    }
+    const totalSecs = Math.floor(left / 1000);
+    dealDays.textContent = pad(Math.floor(totalSecs / 86400));
+    dealHours.textContent = pad(Math.floor((totalSecs % 86400) / 3600));
+    dealMins.textContent = pad(Math.floor((totalSecs % 3600) / 60));
+    dealSecs.textContent = pad(totalSecs % 60);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+}
+
+const copyPromoBtn = document.getElementById("copy-promo-btn");
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.setAttribute("readonly", "");
+    box.style.position = "fixed";
+    box.style.opacity = "0";
+    document.body.appendChild(box);
+    box.select();
+    const ok = document.execCommand("copy");
+    box.remove();
+    ok ? resolve() : reject(new Error("copy failed"));
+  });
+}
+
+function setCopyIcon(iconName) {
+  const current = copyPromoBtn.lastElementChild;
+  if (!current) return;
+  current.outerHTML = `<i id="copy-icon" class="fa ${iconName} bg-[#ffffffc4] text-[#00000098] p-[5px] rounded-lg "></i>`;
+}
+
+if (copyPromoBtn) {
+  copyPromoBtn.addEventListener("click", function () {
+    copyText(PROMO_CODE)
+      .then(function () {
+        setCopyIcon("fa-check");
+        setTimeout(function () {
+          setCopyIcon("fa-copy");
+        }, 2000);
+      })
+      .catch(function () {});
+  });
+}
+
+const blogButtons = document.querySelectorAll(".blog-filter-btn");
+const blogPosts = document.querySelectorAll(".journal-post");
+
+if (blogButtons.length && blogPosts.length) {
+  blogButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const topic = btn.dataset.topic;
+
+      blogButtons.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle("bg-[#153C46]", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("bg-white", !active);
+        b.classList.toggle("text-[#155060]", !active);
+      });
+
+      blogPosts.forEach(function (post) {
+        post.hidden = topic !== "All" && post.dataset.topic !== topic;
+      });
+    });
+  });
+}
+
+const newsletterEmail = document.getElementById("newsletter-email");
+const newsletterSubmit = document.getElementById("newsletter-submit");
+const newsletterMessage = document.getElementById("newsletter-message");
+
+if (newsletterEmail && newsletterSubmit && newsletterMessage) {
+  function showNewsletterMessage(text, ok) {
+    newsletterMessage.textContent = text;
+    newsletterMessage.className =
+      " text-sm font-medium " + (ok ? "text-emerald-300" : "text-[#F86A4B]");
+  }
+  function joinNewsletter() {
+    const email = newsletterEmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showNewsletterMessage("Please enter a valid email address", false);
+      return;
+    }
+
+    try {
+      const list = JSON.parse(localStorage.getItem("newsletter")) || [];
+      if (!list.includes(email)) list.push(email);
+      localStorage.setItem("newsletter", JSON.stringify(list));
+    } catch {}
+    newsletterEmail.value = "";
+    showNewsletterMessage("Thank you! You're on the list.", true);
+  }
+
+  newsletterSubmit.addEventListener("click", joinNewsletter);
+  newsletterEmail.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") joinNewsletter();
+  });
 }

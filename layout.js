@@ -24,21 +24,21 @@
         <a href="index.html"  class="leading-tight"> 
         <span class="block font-serif text-2xl font-medium uppercase">
         Solis
-        <span>
+        </span>
          <span class="block font-sans text-xs uppercase tracking-widest text-[#ffffffb3] ">
          Escapes
          </span> 
          </a>
 
        <nav>
-         <ul>
+         <ul id="site-menu" class="absolute inset-x-0 top-full hidden flex-col gap-4 border-b border-[#ffffff15] bg-[#153C46] px-5 pb-6 pt-4 font-sans font-semibold shadow-xl md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0 md:shadow-none">
          ${links
            .map(function (l) {
              const current = isCurrent(l.href);
              return `
          <li>
-         <a href="${l.href}" ${current ? 'aria-current ="page"' : ""} class="transition-colors hover:text-[#F86A4B]
-       ${current ? "text-[#F86A4B]" : ""} "> </a></li>`;
+         <a href="${l.href}" ${current ? 'aria-current="page"' : ""} class="transition-colors hover:text-[#F86A4B]
+       ${current ? "text-[#F86A4B]" : ""}">${l.label} </a></li>`;
            })
            .join("")}
          <li class="md:hidden">
