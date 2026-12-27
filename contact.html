@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="Contact Solis Escapes, find our support line and read answers to common questions about booking, cancelling and promo codes."
+    />
+    <title>Contact & FAQ | Solis Escapes</title>
+    <link rel="stylesheet" href="/icons/all.min.css" />
+    <script src="icons/all.min.js"></script>
+    <script src="tailwind.js"></script>
+  </head>
+  <body class="bg-[#FAF6F0] text-[#155060]">
+    <header id="site-header"></header>
+
+    <main>
+      <section class="bg-[#153C46] text-white p-[30px]">
+        <div class="mx-auto max-w-7xl px-5 py-14 md:px-[60px] md:py-[20px]">
+          <p
+            class="bg-[#F86A4B] w-fit rounded-3xl py-[3px] px-[14px] text-sm font-semibold"
+          >
+            we're here to help
+          </p>
+
+          <h1 class="text-5xl font-semibold font-serif py-[20px]">
+            Talk to a travel concierge
+          </h1>
+
+          <p class="text-[#ffffffd0] max-w-2xl">
+            Questions about a destination, a booking or a promo code? send us a
+            message or browse the answers below.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex p-[50px] mx-[90px] justify-center gap-5">
+          <div class="grid space-y-4">
+            <div class="p-6 shadow-md rounded-2xl bg-white">
+              <p class="text-[#F86A4B] text-sm font-bold">24/7 support line</p>
+              <p class="font-serif text-2xl font-semibold pt-1">
+                <a href="tel:+15550100199" class="hover:text-[#153C46]"
+                  >+1(555) 010-0199</a
+                >
+              </p>
+            </div>
+
+            <div class="p-6 shadow-md rounded-2xl bg-white">
+              <p class="text-[#F86A4B] text-sm font-bold">Email</p>
+              <p class="font-serif text-2xl font-semibold pt-1">
+                <a
+                  href="mailto:hello@solisescapes.example"
+                  class="hover:text-[#153C46]"
+                  >hello@solisescapes.example</a
+                >
+              </p>
+            </div>
+
+            <div class="p-6 shadow-md rounded-2xl bg-[#153C46] text-white">
+              <p class="text-2xl font-bold font-serif">Already booked?</p>
+              <p class="py-[10px] text-[#ffffffbb] text-sm">
+                you can review or cancel any booking yourself from your trips
+                page.
+              </p>
+              <button
+                class="p-[10px] bg-[#F86A4B] rounded-xl text-sm font-bold hover:bg-[#ff5832]"
+              >
+                <a href="">Manage my trips</a>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-xl shadow-md p-[20px] w-full bg-white">
+            <div>
+              <h1 class="font-bold font-serif text-4xl">send us a message</h1>
+            </div>
+            <form id="contact-form">
+              <div class="grid grid-cols-2 gap-5">
+                <div class="">
+                  <label for="contact-name" class="text-sm font-bold block pb-1"
+                    >Your name</label
+                  >
+                  <input
+                    type="text"
+                    name="name"
+                    id="contact-name"
+                    autocomplete="name"
+                    aria-describedby="contact-name-error"
+                    placeholder="Your name"
+                    class="p-[10px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026] focus:border-[#00000015]"
+                  />
+
+                  <p
+                    id="contact-name-error"
+                    class="min-h-5 pt-1 text-sm text-[#d6391b]"
+                  ></p>
+                </div>
+
+                <div class="">
+                  <label for="contact-name" class="text-sm font-bold block pb-1"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    name="email"
+                    id="contact-name"
+                    autocomplete="email"
+                    aria-describedby="contact-email-error"
+                    placeholder="you@example.com"
+                    class="p-[10px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026]"
+                  />
+                  <p id=""></p>
+                </div>
+              </div>
+              <div>
+                <label for="contact-topic" class="block pb-1 text-sm font-bold"
+                  >What is it about?</label
+                >
+                <select
+                  name="topic"
+                  id="contact-topic"
+                  class="w-full bg-[#FAF6F0] cursor-pointer rounded-xl border border-[#00000026] p-[10px]"
+                >
+                  <option>Planning a trip</option>
+                  <option>A booking I made</option>
+                  <option>Deals and Promo codes</option>
+                  <option>Something</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="contact-message"
+                  class="block pb-1 text-sm font-bold"
+                  >Message</label
+                >
+                <input
+                  type="submit"
+                  name="contact-name"
+                  id=" message"
+                  placeholder="Tell us how we can help you..."
+                  aria-describedby="contact-email-error"
+                   class="p-[20px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026]"
+                />
+                
+              </div>
+
+              <div class="py-[10px]">
+                <button
+                  class="bg-[#153C46] px-[15px] py-[5px] rounded-xl text-white font-semibold"
+                >
+                  Send message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
