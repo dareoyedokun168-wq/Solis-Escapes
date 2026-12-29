@@ -36,7 +36,7 @@
       </section>
 
       <section>
-        <div class="flex p-[50px] mx-[90px] justify-center gap-5">
+        <div class="grid md:flex p-[50px] md:mx-[90px] justify-center gap-5">
           <div class="grid space-y-4">
             <div class="p-6 shadow-md rounded-2xl bg-white">
               <p class="text-[#F86A4B] text-sm font-bold">24/7 support line</p>
@@ -67,7 +67,7 @@
               <button
                 class="p-[10px] bg-[#F86A4B] rounded-xl text-sm font-bold hover:bg-[#ff5832]"
               >
-                <a href="">Manage my trips</a>
+                <a href="trips.html">Manage my trips</a>
               </button>
             </div>
           </div>
@@ -111,7 +111,10 @@
                     placeholder="you@example.com"
                     class="p-[10px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026]"
                   />
-                  <p id=""></p>
+                  <p
+                    id="contact-name-error"
+                    class="min-h-5 pt-1 text-sm text-[#d6391b]"
+                  ></p>
                 </div>
               </div>
               <div>
@@ -136,20 +139,26 @@
                   class="block pb-1 text-sm font-bold"
                   >Message</label
                 >
-                <input
-                  type="submit"
+                <textarea
+                  type="text"
                   name="contact-name"
+                  rows="5"
                   id=" message"
                   placeholder="Tell us how we can help you..."
                   aria-describedby="contact-email-error"
-                   class="p-[20px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026]"
-                />
-                
+                  class="p-[20px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026] outline-none transition focus:ring-2 focus:ring-[#153c4649] focus:border-[#153C46]"
+                >
+                </textarea>
+                <p
+                  id="contact-message-error"
+                  class="min-h-5 pt-1 text-sm text-[#d6391b]"
+                ></p>
               </div>
 
-              <div class="py-[10px]">
+              <div class="py-[10px] flex flex-wrap items-center">
                 <button
-                  class="bg-[#153C46] px-[15px] py-[5px] rounded-xl text-white font-semibold"
+                  type="submit"
+                  class="cursor-pointer bg-[#153C46] px-[15px] py-[5px] rounded-xl text-white font-semibold"
                 >
                   Send message
                 </button>
@@ -158,6 +167,113 @@
           </div>
         </div>
       </section>
+
+      <section
+        id="faq"
+        class="mx-auto max-w-4xl scroll-mt-6 px-5 pb-16 md:px-[60px]"
+      >
+        <h1 class="font-serif text-3xl font-bold">
+          Frequently asked questions
+        </h1>
+        <div class="space-y-3 pt-6">
+          <details class="group rounded-2xl bg-white p-5 shadow-sm">
+            <summary class="cursor-pointer list-none font-semibold">
+              How do I book a trip?
+            </summary>
+            <p
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+            >
+              Open any destination, press <strong>Book this trip</strong>, then
+              choose your start date and number of travelers. Your estimated
+              total updates as you go, and the finished booking appears on your
+              <a
+                href="trips.html"
+                class="text-[#F86A4B] hover:underline font-semibold"
+                >trips page</a
+              >
+            </p>
+          </details>
+
+          <details
+            id="cancellation"
+            class="group rounded-2xl bg-white p-5 shadow-sm"
+          >
+            <summary class="cursor-pointer list-none font-semibold">
+              Can I cancel a booking?
+            </summary>
+            <p
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+            >
+              Yes. Open your
+              <a
+                href="trips.html"
+                class="text-[#F86A4B] hover:underline font-semibold"
+                >trips page</a
+              >
+              and press <strong>Cancel trip</strong> on the booking you want to
+              remove. If you need help with a change, contact us using the form
+              above.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white p-5 shadow-sm">
+            <summary class="cursor-pointer list-none font-semibold">
+              Where do I enter a promo code?
+            </summary>
+            <p
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+            >
+              On the booking page, the last box before your price estimte is
+              labeled <strong>Promo code (optional)</strong>. Current codes are
+              listed on the
+              <a
+                href="deals.html"
+                class="text-[#F86A4B] hover:underline font-semibold"
+                >deals page</a
+              >, where you can also copy them with one click.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white p-5 shadow-sm">
+            <summary class="cursor-pointer list-none font-semibold">
+              How do I save a destination for later?
+            </summary>
+            <p
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+            >
+              Press the heart on any destination card. Everything you save is
+              kept in this browser and collected on your
+              <strong>Book this trip</strong>, then
+
+              <a
+                href="wishlist.html"
+                class="text-[#F86A4B] hover:underline font-semibold"
+                >whishlist page</a
+              >
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white p-5 shadow-sm">
+            <summary class="cursor-pointer list-none font-semibold">
+              What happens to my personal details?
+            </summary>
+            <p
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] md:font-medium"
+            >
+              Read the short
+              <a
+                href="privacy.html"
+                class="text-[#F86A4B] hover:underline font-semibold"
+                >privacy notice</a
+              >
+              to see exactly what is stored and how to remove it.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
+    <footer id="site-footer"></footer>
+    <script src="layout.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

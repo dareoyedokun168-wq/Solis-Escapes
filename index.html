@@ -116,7 +116,7 @@
             class="bg-white space-y-1 md:space-x-5 text-black grid md:flex rounded-2xl w-full p-[10px] md:p-[20px]"
           >
             <div
-              class="flex w-full min-w-0 md:pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors rounded-2xl"
+              class=" hover:border-r  border-[#00000067] flex w-full min-w-0 md:pr-[90px] items-center gap-5 hover:bg-[#a09d9d2f] transition-colors rounded-2xl"
             >
               <div>
                 <i
@@ -127,7 +127,7 @@
               <div>
                 <p class="text-xs text-[#000000a9] font-bold">WHERE TO?</p>
                 <input
-                  type="search"
+                  type="text"
                   id="destination-search"
                   placeholder="Where would you like to go?"
                   class="outline-none w-full text-[#000000e0]"
@@ -136,7 +136,7 @@
             </div>
 
             <div
-              class="border-r rounded-2xl border-[#00000067] hover:bg-[#a09d9d2f] transition-colors flex items-center w-full md:pr-[90px] gap-3"
+              class=" rounded-2xl border-[#00000067] hover:bg-[#a09d9d2f] transition-colors flex items-center w-full md:pr-[90px] gap-3"
             >
               <div>
                 <i
@@ -146,7 +146,7 @@
               <div>
                 <p class="text-xs text-[#000000a8] font-bold">DATE RANGE</p>
                 <input
-                  type="text"
+                  type="datetime"
                   placeholder="May 15 - May 24"
                   class="outline-none text-[black]"
                 />
@@ -156,15 +156,15 @@
             <div
               class="flex justify-between gap-3 md:gap-[60px] hover:bg-[#a09d9d2f] transition-colors rounded-2xl w-full min-w-0"
             >
-              <div class="flex gap-[10px] items-center w-full">
+              <div class="flex  gap-[10px] items-center w-full">
                 <div>
                   <i
                     class="far fa-user text-xl bg-[#e6e3e3] p-[15px] md:p-[20px] rounded-full"
                   ></i>
                 </div>
 
-                <div>
-                  <p class="text-xs text-[#0000006b] font-bold">TRAVELERS</p>
+                <div class="md:pr-[50px] w-full">
+                  <p class="text-xs text-[#0000006b] font-bold ">TRAVELERS</p>
                   <select name="" id="" class="outline-none">
                     <option value="">2 Adults, 1 Child</option>
                     <option value="">2 Adults</option>
@@ -174,11 +174,11 @@
                   </select>
                 </div>
 
-                <div>
+                <div class="">
                   <button
                     type="button"
                     id="search-btn"
-                    class="transition-transform active:scale-95"
+                    class="transition-transform active:scale-95 "
                   >
                     <i
                       class="fa fa-search text-white text-2xl bg-[#ce1111be] rounded-full p-[10px] md:p-[20px]"
@@ -660,7 +660,7 @@
         </div>
       </div>
 
-      <div class="grid md:flex justify-between items-center p-[20px]">
+      <div class="grid md:flex justify-center md:justify-between  items-center p-[20px]">
         <h1 class="text-sm text-[#ffffff96] pt-[20px]">
           &copy; 2026 Solis Escapes Travel Co . All Rights Reserved.
         </h1>
