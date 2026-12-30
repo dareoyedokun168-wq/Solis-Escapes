@@ -34,48 +34,47 @@
         </div>
 
         <div
-          class="flex flex-wrap gap-[5px] items-center  rounded-2xl space-y-2 bg-white p-[20px] shadow-sm"
+          class="flex flex-wrap gap-[5px] items-center rounded-2xl space-y-2 bg-white p-[20px] shadow-sm"
         >
           <input
             type="search"
             id="destination-search"
             placeholder="Search destinations"
             aria-label="Search destinations"
-            class="w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-2 text-[#000000e0] outline-none focus:border-[#F86A4B] md:w-64"
+            class="w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-2 text-[#000000e0] outline-none focus:border-[#F86A4B] md:w-full"
           />
-
-          <div class="flex flex-wrap items-center gap-[3px]">
+           <div class="flex items-center  gap-[15px]">  <div class="flex flex-wrap items-center gap-[3px]">
             <button
               data-filter="All"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[25px]"
+              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
             >
               All
             </button>
 
             <button
               data-filter="Beach & Islands"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[25px]"
+              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
             >
               Beach & Islands
             </button>
 
             <button
               data-filter="Culture & History"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[25px]"
+              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
             >
               Culture & History
             </button>
 
             <button
               data-filter="Mountain & Adventure"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[25px]"
+              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
             >
               Mountain & Adventure
             </button>
 
             <button
               data-filter="Luxury"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[25px]"
+              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
             >
               Luxury
             </button>
@@ -96,28 +95,33 @@
             />
           </div>
 
-
           <div class="flex items-center gap-[10px]">
-       
-
-         <div class="flex gap-[10px] items-center">
-            <p class="font-semibold text-[#155060b4]">Sort by:</p>
-            <select
-              id="sort-select"
-              class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl p-[9px] pr-[30px] font-semibold outline-[2px] outline-[#155060] text-[#155060]"
-            >
-              <option value="Featured">Featured</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="rating">Top Rating</option>
-            </select>
-          </div>
-          </div>
+            <div class="flex gap-[10px] items-center">
+              <p class="font-semibold text-[#155060b4]">Sort by:</p>
+              <select
+                id="sort-select"
+                class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl py-[5px] px-[10px] font-semibold border border-[#155060] text-[#155060]"
+              >
+                <option value="Featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rating</option>
+              </select>
+            </div>
+          </div></div>
+         
         </div>
       </section>
 
-      <section id="destination-grid" class=" grid grid-cols-1 md:grid-cols-3 gap-[30px] p-[20px] md:p-[60px]">
-        <p id="no-destinations" style="display: none;" class="text-center text-2xl font-semibold text-[#155060]">
+      <section
+        id="destination-grid"
+        class="grid grid-cols-1 md:grid-cols-3 gap-[30px] p-[20px] md:p-[60px]"
+      >
+        <p
+          id="no-destinations"
+          style="display: none"
+          class="text-center text-2xl font-semibold text-[#155060]"
+        >
           No destinations match your search.
         </p>
       </section>
