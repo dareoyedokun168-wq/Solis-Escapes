@@ -160,14 +160,14 @@ function cardHTML(d) {
         <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#09323d] via-transparent to-[#0000008e]"> </div>
 
         <div class="absolute flex right-4 left-4 top-3 items-center text-[#155060] justify-between">
-          <h1 class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]">
+          <span class="bg-[#F5F8FA] rounded-full text-sm font-semibold py-[2px] px-[10px]">
             ${d.category}
-          </h1>
+          </span>
          ${heartHTML(d.id, d.name, saved)}
         </div>
 
         <div class="flex absolute items-center right-4 left-4 bottom-9 justify-between">
-          <h1 class="font-serif text-white font-medium text-xl">${d.name}</h1>
+          <h3 class="font-serif text-white font-medium text-xl">${d.name}</h3>
           <p class="text-sm uppercase text-[#ffffffaf]">from</p>
         </div>
 
@@ -181,7 +181,7 @@ function cardHTML(d) {
               <i class="fa fa-star"></i>
             </div>
             <div class="text-sm font-bold text-[white]">
-              <h1>${d.rating.toFixed(1)}</h1>
+              <span>${d.rating.toFixed(1)}</span>
             </div>
             <div class="text-sm text-[#ffffffc0]">
               <p>(${d.reviews})</p>
@@ -189,7 +189,7 @@ function cardHTML(d) {
           </div>
 
           <div class="font-semibold text-[white] text-2xl">
-            <h1>$${d.price.toLocaleString()}</h1>
+            <span>$${d.price.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -197,11 +197,11 @@ function cardHTML(d) {
       <div class="space-y-[10px] text-[#155060] p-[10px]">
         <div class="flex pl-[10px] text-sm gap-[8px] items-center">
           <i class="far fa-clock"></i>
-          <h1 class="font-medium text-sm">${d.days} Days / ${d.days - 1} Nights . ${d.region}</h1>
+          <p class="font-medium text-sm">${d.days} Days / ${d.days - 1} Nights . ${d.region}</p>
         </div>
-        <h1 class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
+        <p class="pb-[10px] md:pb-[20px] border-b text-center border-[#00000028] text-xs md:text-base">
           ${d.tagline}
-        </h1>
+        </p>
       </div>
 
       <div class="flex flex-wrap gap-3 items-center justify-center p-[10px]">
@@ -641,7 +641,7 @@ function tripsCardHtml(t) {
     ${d ? `<img src="${d.img}" alt="${d.name}" class="h-44 w-full object-cover"/>` : ""} 
     <div class="p-5">
     <p class="text-sm font-semibold text-[#F86A4B]">Booking request</p>
-    <h1 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destination)}</h1>
+    <h3 class="mt-1 font-serif font-bold text-2xl">${escapeHTML(t.destination)}</h3>
     <p class="mt-1 text-sm text-[#0c313bb2]">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
     <p class="mt-1 text-sm text-[#0c313bb2]">${escapeHTML(t.name)} . ${escapeHTML(t.email)}</p>
     ${totalLine}
@@ -656,7 +656,7 @@ function tripsCardHtml(t) {
 function tripsSidebarHTML(t) {
   return `
    <div class="rounded-2xl bg-white p-4 shadow-sm">
-   <h1 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destination)}</h1>
+   <h3 class="truncate font-serif text-lg font-semibold text-[#155060]">${escapeHTML(t.destination)}</h3>
    <p class="text-xs text-slate-500">${formatDate(t.startDate)} . ${travelersText(t.travelers)}</p>
    </div>
   `;
@@ -808,7 +808,7 @@ function dealCardHTML(deal) {
   <article class="grid overflow-hidden rounded-3xl border border-[#00000013] bg-white transition-shadow duration-300 hover:shadow-2xl md:grid-cols-5">
   
   <div class="relative md:col-span-2">
-    <img src="${d.img}" alt="${d.name}" class="h-[240px] w-full object-center md:h-[330px] "/>
+    <img src="${d.img}" alt="${d.name}" class="h-[240px] w-full object-cover md:h-[330px] "/>
     <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-sm font-semibold text-white shadow-md ${deal.labelColor}">${deal.label}</span>
   </div>
 
@@ -979,3 +979,105 @@ if (newsletterEmail && newsletterSubmit && newsletterMessage) {
     if (e.key === "Enter") joinNewsletter();
   });
 }
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+  const contactStatus = document.getElementById("contact-status");
+  const contactFields = ["name", "email", "message"].map(function (key) {
+    return {
+      key: key,
+      input: document.getElementById("contact-" + key),
+      error: document.getElementById("contact-" + key + "-error"),
+    };
+  });
+
+  function setContractError(field, text) {
+    field.error.textContent = text;
+    field.input.setAttribute("aria-invalid", text ? "true" : "false");
+    field.input.classList.toggle("border-[#d6391b]", Boolean(text));
+  }
+
+  function contactProblem(key, value) {
+    if (key === "name" && value.length < 2) return "Please enter your name.";
+    if (key === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return "Please enter a valid email address.";
+    }
+    if (key === "message" && value.length < 10) {
+      return "Please enter a message (at least 10 characters).";
+    }
+    return "";
+  }
+
+  contactFields.forEach(function (field) {
+    field.input.addEventListener("input", function () {
+      if (field.error.textContent) {
+        setContractError(
+          field,
+          contactProblem(field.key, field.input.value.trim()),
+        );
+      }
+    });
+  });
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let firstBad = null;
+    contactFields.forEach(function (field) {
+      const problem = contactProblem(field.key, field.input.value.trim());
+      setContractError(field, problem);
+      if (problem && !FirstBad) firstBad = field;
+    });
+
+    if (firstBad) {
+      contactStatus.textContent = "Please fix the highlighted fields";
+      contactStatus.className = "text-sm font-semibold text-[#d6391b]";
+      firstBad.input.focus();
+      return;
+    }
+
+    const name = document.getElementById("contact-name").value.trim();
+    const email = document.getElementById("contact-email").value.trim();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("message")) || [];
+      saved.push({
+        id: "msg-" + Date.now(),
+        name: name,
+        email: email,
+        topic: document.getElementById("contact-topic").value,
+        message: document.getElementById("contact-message").value.trim(),
+        sentAt: new Date().toISOString(),
+      });
+      localStorage.setItem("messages", JSON.stringify(saved));
+    } catch {
+      contactStatus.textContent =
+        " We couldn't send your message in this browser. Please allow site storage try again.";
+      contactStatus.className = "text-sm  font-semibold text-[#d6391b]";
+      return;
+    }
+    contactForm.reset();
+    contactStatus.textContent =
+      "Thanks, " +
+      name +
+      "! Your messages is on its way. we,ll reply to " +
+      email +
+      ".";
+    contactStatus.className = "text-sm font-semibold text-emerald-700";
+  });
+}
+
+function openFaqFromHash() {
+  if (!location.hash) return;
+  const target = document.getElementById(
+    decodeURIComponent(location.hash.slice(1)),
+  );
+  if (target && target.tagName === "DETAILS") {
+    target.open = true;
+    target.scrollIntoView({ block: "center" });
+  }
+}
+
+openFaqFromHash();
+window.addEventListener("hashchange", openFaqFromHash);

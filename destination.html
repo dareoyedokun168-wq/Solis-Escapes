@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Destinations | Solis Escapes</title>
-    <link rel="stylesheet" href="icons/all.min.css" />
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
@@ -29,7 +28,7 @@
 
           <p>
             Handpicked itineraries blending architectural wonders,<br />
-            seculuded coastlines, and effortless private logistics.
+            secluded coastlines, and effortless private logistics.
           </p>
         </div>
 
@@ -43,73 +42,74 @@
             aria-label="Search destinations"
             class="w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-2 text-[#000000e0] outline-none focus:border-[#F86A4B] md:w-full"
           />
-           <div class="flex items-center  gap-[15px]">  <div class="flex flex-wrap items-center gap-[3px]">
-            <button
-              data-filter="All"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
-            >
-              All
-            </button>
-
-            <button
-              data-filter="Beach & Islands"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
-            >
-              Beach & Islands
-            </button>
-
-            <button
-              data-filter="Culture & History"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
-            >
-              Culture & History
-            </button>
-
-            <button
-              data-filter="Mountain & Adventure"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
-            >
-              Mountain & Adventure
-            </button>
-
-            <button
-              data-filter="Luxury"
-              class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
-            >
-              Luxury
-            </button>
-          </div>
-
-          <div class="flex text-sm items-center gap-[3px]">
-            <h1 class="font-semibold text-[#155060b4]">Max Budget:</h1>
-            <p id="budget-value" class="font-bold text-[#155060]">$3000</p>
-            <input
-              type="range"
-              aria-label="Maximum budget"
-              id="budget-range"
-              min="500"
-              max="5000"
-              step="50"
-              value="3000"
-              class="bg-[#155060]"
-            />
-          </div>
-
-          <div class="flex items-center gap-[10px]">
-            <div class="flex gap-[10px] items-center">
-              <p class="font-semibold text-[#155060b4]">Sort by:</p>
-              <select
-                id="sort-select"
-                class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl py-[5px] px-[10px] font-semibold border border-[#155060] text-[#155060]"
+          <div class="flex flex-wrap items-center gap-[15px]">
+            <div class="flex flex-wrap items-center gap-[3px]">
+              <button
+                data-filter="All"
+                class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
               >
-                <option value="Featured">Featured</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="rating">Top Rating</option>
-              </select>
+                All
+              </button>
+
+              <button
+                data-filter="Beach & Islands"
+                class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
+              >
+                Beach & Islands
+              </button>
+
+              <button
+                data-filter="Culture & History"
+                class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
+              >
+                Culture & History
+              </button>
+
+              <button
+                data-filter="Mountain & Adventure"
+                class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
+              >
+                Mountain & Adventure
+              </button>
+
+              <button
+                data-filter="Luxury"
+                class="cursor-pointer rounded-3xl bg-[#FAF6F0] px-3 py-[5px] font-semibold text-[#000000e0] transition-colors hover:bg-[#155060] hover:text-white md:px-[15px]"
+              >
+                Luxury
+              </button>
             </div>
-          </div></div>
-         
+
+            <div class="flex text-sm items-center gap-[3px]">
+              <label for="budget-range" class="font-semibold text-[#155060b4]">Max Budget:</label>
+              <p id="budget-value" class="font-bold text-[#155060]">$3000</p>
+              <input
+                type="range"
+                aria-label="Maximum budget"
+                id="budget-range"
+                min="500"
+                max="5000"
+                step="50"
+                value="3000"
+                class="bg-[#155060]"
+              />
+            </div>
+
+            <div class="flex items-center gap-[10px]">
+              <div class="flex gap-[10px] items-center">
+                <p class="font-semibold text-[#155060b4]">Sort by:</p>
+                <select
+                  id="sort-select"
+                  class="bg-[#d1cfcf] cursor-pointer text-left rounded-xl py-[5px] px-[10px] font-semibold border border-[#155060] text-[#155060]"
+                >
+                  <option value="Featured">Featured</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Top Rating</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

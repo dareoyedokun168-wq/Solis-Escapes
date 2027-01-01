@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Booking | Solis Escapes</title>
-    <link rel="stylesheet" href="icons/all.min.css" />
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
   </head>
@@ -21,7 +20,7 @@
         Book your escape
       </h1>
       <p class="mt-2 text-[#0c313bb2]">
-        Tell us where and when. we'll confirm the details by email.
+        Tell us where and when. We'll confirm the details by email.
       </p>
 
       <form
@@ -29,18 +28,19 @@
         class="mt-8 space-y-4 rounded-3xl bg-white p-6 shadow-sm"
       >
         <label class="block text-sm font-semibold">
-          Destinations
+          Destination
           <input
             name="destination"
+            list="destination-options"
             type="text"
             required
-            placeholder="where to"
+            placeholder="Where to"
             class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
           />
         </label>
 
         <div class="grid grid-cols-2 items-center gap-4">
-          <label class=" "
+          <label class="block text-sm font-semibold "
             >Start date
             <input
               name="startDate"
@@ -57,7 +57,7 @@
               min="1"
               value="2"
               required
-              class="mt-1 w-full rounded-xl border border-[0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
+              class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
             />
           </label>
         </div>
@@ -68,7 +68,7 @@
             name="name"
             type="text"
             required
-            placeholder="your name"
+            placeholder="Your name"
             class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
           />
         </label>
@@ -79,7 +79,7 @@
             name="email"
             type="email"
             required
-            placeholder="You@example.com"
+            placeholder="you@example.com"
             class="mt-1 w-full rounded-xl border border-[#0000002c] bg-[#FAF6F0] px-4 py-3 font-normal outline-none focus:border-[#F86A4B]"
           />
         </label>

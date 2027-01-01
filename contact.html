@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <title>Contact & FAQ | Solis Escapes</title>
     <script src="icons/all.min.js"></script>
     <script src="tailwind.js"></script>
@@ -17,7 +17,7 @@
           <p
             class="bg-[#F86A4B] w-fit rounded-3xl py-[3px] px-[14px] text-sm font-semibold"
           >
-            we're here to help
+            We're here to help
           </p>
 
           <h1 class="text-3xl md:text-5xl font-semibold font-serif py-[20px]">
@@ -25,20 +25,22 @@
           </h1>
 
           <p class="text-[#ffffffd0] max-w-2xl">
-            Questions about a destination, a booking or a promo code? send us a
+            Questions about a destination, a booking or a Promo code? send us a
             message or browse the answers below.
           </p>
         </div>
       </section>
 
       <section>
-        <div class="grid md:flex  p-[70px] md:p-[50px] md:mx-[90px] justify-center gap-5">
+        <div
+          class="grid md:flex  p-[50px] md:p-[50px] md:mx-[90px] justify-center gap-5"
+        >
           <div class="grid space-y-4">
             <div class="p-6 shadow-md rounded-2xl bg-white">
               <p class="text-[#F86A4B] text-sm font-bold">24/7 support line</p>
               <p class="font-serif text-2xl font-semibold pt-1">
                 <a href="tel:+15550100199" class="hover:text-[#153C46]"
-                  >+1(555) 010-0199</a
+                  >+1 (555) 010-0199</a
                 >
               </p>
             </div>
@@ -57,14 +59,15 @@
             <div class="p-6 shadow-md rounded-2xl bg-[#153C46] text-white">
               <p class="text-2xl font-bold font-serif">Already booked?</p>
               <p class="py-[10px] text-[#ffffffbb] text-sm">
-                you can review or cancel any booking yourself from your trips
+                You can review or cancel any booking yourself from your trips
                 page.
               </p>
-              <button
-                class="p-[10px] bg-[#F86A4B] rounded-xl text-sm font-bold hover:bg-[#ff5832]"
+
+              <a
+                href="trips.html"
+                class="inline-block p-[10px] bg-[#F86A4B] rounded-xl text-sm font-bold hover:bg-[#ff5832]"
+                >Manage my trips</a
               >
-                <a href="trips.html">Manage my trips</a>
-              </button>
             </div>
           </div>
 
@@ -72,8 +75,8 @@
             <div>
               <h1 class="font-bold font-serif text-4xl">send us a message</h1>
             </div>
-            <form id="contact-form">
-              <div class="grid grid-cols-2 gap-5">
+            <form id="contact-form" novalidate class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
                 <div class="">
                   <label for="contact-name" class="text-sm font-bold block pb-1"
                     >Your name</label
@@ -94,14 +97,16 @@
                   ></p>
                 </div>
 
-                <div class="">
-                  <label for="contact-name" class="text-sm font-bold block pb-1"
+                <div>
+                  <label
+                    for="contact-email"
+                    class="text-sm font-bold block pb-1"
                     >Email</label
                   >
                   <input
                     type="email"
                     name="email"
-                    id="contact-name"
+                    id="contact-email"
                     autocomplete="email"
                     aria-describedby="contact-email-error"
                     placeholder="you@example.com"
@@ -113,6 +118,7 @@
                   ></p>
                 </div>
               </div>
+
               <div>
                 <label for="contact-topic" class="block pb-1 text-sm font-bold"
                   >What is it about?</label
@@ -136,12 +142,12 @@
                   >Message</label
                 >
                 <textarea
-                  type="text"
+                  type="message"
                   name="contact-name"
                   rows="5"
                   id=" message"
                   placeholder="Tell us how we can help you..."
-                  aria-describedby="contact-email-error"
+                  aria-describedby="contact-message-error"
                   class="p-[20px] bg-[#FAF6F0] w-full rounded-xl border border-[#00000026] outline-none transition focus:ring-2 focus:ring-[#153c4649] focus:border-[#153C46]"
                 >
                 </textarea>
@@ -158,6 +164,11 @@
                 >
                   Send message
                 </button>
+                <p
+                  id="contact-status"
+                  role="status"
+                  class="text-sm font-semibold"
+                ></p>
               </div>
             </form>
           </div>
@@ -173,11 +184,11 @@
         </h1>
         <div class="space-y-3 pt-6">
           <details class="group rounded-2xl bg-white p-5 shadow-sm">
-            <summary class="cursor-pointer list-none font-semibold">
+            <summary class="cursor-pointer font-semibold">
               How do I book a trip?
             </summary>
             <p
-              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] md:font-medium"
             >
               Open any destination, press <strong>Book this trip</strong>, then
               choose your start date and number of travelers. Your estimated
@@ -194,32 +205,31 @@
             id="cancellation"
             class="group rounded-2xl bg-white p-5 shadow-sm"
           >
-            <summary class="cursor-pointer list-none font-semibold">
+            <summary class="cursor-pointer font-semibold">
               Can I cancel a booking?
             </summary>
             <p
-              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] md:font-medium"
             >
               Yes. Open your
               <a
                 href="trips.html"
                 class="text-[#F86A4B] hover:underline font-semibold"
                 >trips page</a
-              >
-              and press <strong>Cancel trip</strong> on the booking you want to
-              remove. If you need help with a change, contact us using the form
-              above.
+              >. and press <strong>Cancel trip</strong> on the booking you want
+              to remove. If you need help with a change, contact us using the
+              form above.
             </p>
           </details>
 
           <details class="group rounded-2xl bg-white p-5 shadow-sm">
-            <summary class="cursor-pointer list-none font-semibold">
+            <summary class="cursor-pointer font-semibold">
               Where do I enter a promo code?
             </summary>
             <p
-              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] md:font-medium"
             >
-              On the booking page, the last box before your price estimte is
+              On the booking page, the last box before your price estimate is
               labeled <strong>Promo code (optional)</strong>. Current codes are
               listed on the
               <a
@@ -231,15 +241,14 @@
           </details>
 
           <details class="group rounded-2xl bg-white p-5 shadow-sm">
-            <summary class="cursor-pointer list-none font-semibold">
+            <summary class="cursor-pointer font-semibold">
               How do I save a destination for later?
             </summary>
             <p
-              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] font-medium"
+              class="pt-3 text-sm leading-relaxed text-[#0c313bb2] md:font-medium"
             >
               Press the heart on any destination card. Everything you save is
               kept in this browser and collected on your
-              <strong>Book this trip</strong>, then
 
               <a
                 href="wishlist.html"
@@ -250,7 +259,7 @@
           </details>
 
           <details class="group rounded-2xl bg-white p-5 shadow-sm">
-            <summary class="cursor-pointer list-none font-semibold">
+            <summary class="cursor-pointer font-semibold">
               What happens to my personal details?
             </summary>
             <p
