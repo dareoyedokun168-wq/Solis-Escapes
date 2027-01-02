@@ -74,6 +74,43 @@ const destinations = [
     img: "img/indonesia.jpeg",
     tagline: "Ubud Jungle Infinity Pools & Uluwatu Ocean Cliffs",
   },
+  {
+    id: "venice",
+    name: "Venice, Italy",
+    category: "Culture & History",
+    price: 1750,
+    rating: 4.8,
+    reviews: 164,
+    days: 6,
+    region: "Europe",
+    img: "img/venice.jpeg",
+    tagline: "Grand Canal Palazzos, Gondola Rides & Quiet Lagoon Islands",
+  },
+
+  {
+    id: "tokyo",
+    name: "Tokyo, Japan",
+    category: "Culture & History",
+    price: 2050,
+    rating: 4.8,
+    reviews: 187,
+    days: 8,
+    region: "Asia",
+    img: "img/tokyo.jpeg",
+    tagline: "Lantern-Lit Side Streets, Sushi Counters & Hidden Shrines",
+  },
+
+  {
+    id: "maldives",
+    name: "Maldives",
+    category: "Luxury",
+    price: 2850,
+    rating: 5.0,
+    reviews: 88,
+    days: 7,
+    img: "img/sea.jpg",
+    tagline: "Overwater Villas, Private Reef Dives & Sunset Dhoni Cruises",
+  },
 ];
 
 const deals = [
@@ -109,6 +146,55 @@ const deals = [
     perk: "Suite upgrade & private airport transfers",
   },
 ];
+
+const gallaries = {
+  santorini: [
+    {
+      src: "img/domes.jpeg",
+      alt: "Blue Church domes above the sea in Santorini",
+    },
+    {
+      src: "img/santorini-steps.jpeg",
+      alt: "Stones steps leading down to the sea in Santorini",
+    },
+  ],
+  kyoto: [
+    {
+      src: "img/autumn.jpeg",
+      alt: "A pagoda above the city at sunset, with autumn trees in front ",
+    },
+  ],
+  "machu-picchu": [
+    {
+      src: "img/peru_2.jpeg",
+      alt: "Green terraces and stone ruins at Machu Picchu",
+    },
+  ],
+
+  bali: [
+    {
+      src: "img/bali-temple.jpeg",
+      alt: " A sea temple on a rock at sunset in Bali ",
+    },
+    {
+      src: "img/bali-terraces.jpeg",
+      alt: "Rice terraces among palm trees in Bali",
+    },
+  ],
+
+  zanzibar: [
+    {
+      src: "img/beach.jpeg",
+      alt: "Waves rolling onto a white sandy beach at sunset",
+    },
+  ],
+  maldives: [
+    {
+      src: "img/diving.jpeg",
+      alt: "A scuba diver besides a shoal o yellow fish",
+    },
+  ],
+};
 
 function getWishlist() {
   try {
@@ -571,6 +657,35 @@ function renderDetails() {
 }
 
 renderDetails();
+
+function renderGallery() {
+  if (!detailsRoot) return;
+
+  const id = new urlSearchParams(location.search).get("id");
+  const d = destinations.find(function (x) {
+    return x.id === id;
+  });
+  const photos = gallaries[id];
+  if (!d || !photos || !photos.length) return;
+
+  detailsRoot.insertAdjacentHTML(
+    "beforeend",
+    `<section class="mt-10">
+    <h2 class="font-serif text-2xl font-bold">
+    More of ${d.name}
+    </h2>
+    <div class="mt-4 grid grid-cols-1 gap-4 ${photos.length > 1 ? "sm:grid-cols-2" : ""}">
+    ${photos
+      .map(function (p) {
+        return `<img src="${p.src}" alt="${p.alt}" loading="lazy" class="h-64 w-full rounded-3xl object-cover shadow-sm md:h-80"/>`;
+      })
+      .join("")}
+    </div>
+    </section>`,
+  );
+}
+
+renderGallery();
 
 function getTrips() {
   try {
