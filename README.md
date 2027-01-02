@@ -1,8 +1,10 @@
 
 # Solis Escapes
 
-This is a website for a made-up travel company called Solis Escapes, which plans tailor-made trips. 
-  [Solis Escapes](.img/Escapes.png)
+This is a website for a made-up travel company called Solis Escapes, which plans tailor-made trips.
+where you can easily check deals, read travel journals and browse destinations
+<img width="1348" height="637" alt="Solis Escape" src="https://github.com/user-attachments/assets/dc34fba6-ac26-4b96-bf9f-54e5de2f4a22" />
+
 Try it yourself:
 https://dareoyedokun168-wq.github.io/Solis-Escapes/
 Click on the link to open it and run Solis Escapes in your browser! It works on laptops and phones.
