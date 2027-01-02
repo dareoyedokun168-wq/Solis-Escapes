@@ -1,7 +1,7 @@
 
 # Solis Escapes
 
-This is a website for a made-up travel company called Solis Escapes, which plans tailor-made trips. I made it for fun.
+This is a website for a made-up travel company called Solis Escapes, which plans tailor-made trips. 
   [Solis Escapes](.img/Escapes.png)
 Try it yourself:
 https://dareoyedokun168-wq.github.io/Solis-Escapes/
